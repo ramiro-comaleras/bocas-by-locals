@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/*
+ * Tokens de marca de Bocas by Locals.
+ * ÚNICO lugar para cambiar colores, tipografías, radios y sombras.
+ * Tailwind genera utilidades a partir de @theme (bg-mar, text-coral, rounded-card, font-display...).
+ */
+@theme {
+  /* Paleta */
+  --color-mar: #0b3c49; /* Mar profundo: texto principal y fondos oscuros */
+  --color-mar-900: #072a33;
+  --color-mar-700: #13505f;
+  --color-arena: #f6e7c8; /* Fondos cálidos */
+  --color-arena-50: #fdf8ee;
+  --color-laguna: #bfede7;
+  --color-turquesa: #38c6b4;
+  --color-coral: #ff8a5b; /* Botones principales (texto oscuro encima) */
+  --color-coral-600: #f2733f;
+  --color-palmera: #1f7a5c;
+  --color-terracota: #a53d17; /* Texto pequeño sobre arena */
+  --color-blanco: #ffffff;
+  --color-error: #a3241b;
+  --color-ok: #1f7a5c;
+
+  /* Formas */
+  --radius-card: 1.625rem; /* 26 px */
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgb(11 60 73 / 0.06), 0 8px 24px -8px rgb(11 60 73 / 0.18);
+  --shadow-float: 0 12px 32px -12px rgb(11 60 73 / 0.45);
+
+  /* Movimiento */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tipografías: las variables --font-bricolage e --font-inter las define next/font (src/app/fonts.ts) */
+@theme inline {
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-mar antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    @apply bg-laguna text-mar;
+  }
+  /* Foco visible y consistente en todo el sitio */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-mar);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--color-laguna);
+    border-radius: 6px;
+  }
+  .on-dark :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline-color: var(--color-arena);
+    box-shadow: 0 0 0 5px var(--color-turquesa);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 76rem;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility tap {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Prosa para descripciones en markdown */
+@utility prose-bbl {
+  & p {
+    margin-block: 0.85em;
+    line-height: 1.7;
+  }
+  & h2,
+  & h3 {
+    margin-top: 1.4em;
+    margin-bottom: 0.4em;
+    font-size: 1.25rem;
+  }
+  & ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin-block: 0.75em;
+  }
+  & ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+    margin-block: 0.75em;
+  }
+  & li {
+    margin-block: 0.3em;
+  }
+  & a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & strong {
+    font-weight: 700;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animate-rise {
+  animation: rise-in 0.7s var(--ease-soft) both;
+}

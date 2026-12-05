@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "siteName": "Bocas by Locals",
+    "defaultTitle": "Bocas by Locals · Tours y experiencias en Bocas del Toro, Panamá",
+    "defaultDescription": "Tours y experiencias en Bocas del Toro elegidos a mano por gente que vive acá. Pagás seguro con Stripe y un local confirma en menos de 2 horas."
+  },
+  "nav": {
+    "skip": "Saltar al contenido",
+    "experiences": "Experiencias",
+    "about": "Quiénes somos",
+    "faq": "Preguntas frecuentes",
+    "contact": "Contacto",
+    "menu": "Menú",
+    "closeMenu": "Cerrar menú",
+    "home": "Inicio de Bocas by Locals",
+    "language": "Idioma",
+    "switchTo": "View in English",
+    "bookNow": "Reservar una experiencia"
+  },
+  "footer": {
+    "tagline": "Tours y experiencias en Bocas del Toro, curados por gente que vive acá.",
+    "explore": "Explorar",
+    "company": "Bocas by Locals",
+    "legal": "Legal",
+    "terms": "Términos y condiciones",
+    "privacy": "Política de privacidad",
+    "cancellation": "Política de cancelación",
+    "contactTitle": "Contacto",
+    "securePayment": "Pago seguro con Stripe",
+    "rights": "© {year} Bocas by Locals. Bocas del Toro, Panamá.",
+    "toDefine": "[DEFINIR]"
+  },
+  "whatsapp": {
+    "label": "Escribinos por WhatsApp",
+    "default": "¡Hola Bocas by Locals! Tengo una consulta.",
+    "experience": "¡Hola Bocas by Locals! Tengo una consulta sobre \"{title}\".",
+    "booking": "¡Hola Bocas by Locals! Necesito ayuda con mi reserva.",
+    "bookingCode": "¡Hola Bocas by Locals! Tengo una consulta sobre mi reserva {code}."
+  },
+  "common": {
+    "from": "Desde",
+    "perPerson": "por persona",
+    "perGroup": "por grupo",
+    "minutes": "{count} min",
+    "hours": "{count, plural, one {# hora} other {# horas}}",
+    "hoursMinutes": "{hours} h {minutes} min",
+    "people": "{count, plural, one {# persona} other {# personas}}",
+    "loading": "Cargando…",
+    "close": "Cerrar",
+    "back": "Volver",
+    "seeAll": "Ver todas las experiencias",
+    "learnMore": "Ver más",
+    "example": "Ejemplo"
+  },
+  "notFound": {
+    "title": "Esta página se fue mar adentro",
+    "body": "No encontramos lo que buscabas. Puede que se haya movido o que nunca haya existido.",
+    "cta": "Volver al inicio",
+    "secondary": "Ver experiencias"
+  }
+}

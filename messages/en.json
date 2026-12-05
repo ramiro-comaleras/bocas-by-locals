@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "siteName": "Bocas by Locals",
+    "defaultTitle": "Bocas by Locals · Tours and experiences in Bocas del Toro, Panama",
+    "defaultDescription": "Hand-picked tours and experiences in Bocas del Toro, curated by people who live here. Pay securely with Stripe and a local confirms in under 2 hours."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "experiences": "Experiences",
+    "about": "About us",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "home": "Bocas by Locals home",
+    "language": "Language",
+    "switchTo": "Ver en español",
+    "bookNow": "Book an experience"
+  },
+  "footer": {
+    "tagline": "Tours and experiences in Bocas del Toro, curated by people who live here.",
+    "explore": "Explore",
+    "company": "Bocas by Locals",
+    "legal": "Legal",
+    "terms": "Terms and conditions",
+    "privacy": "Privacy policy",
+    "cancellation": "Cancellation policy",
+    "contactTitle": "Contact",
+    "securePayment": "Secure payment with Stripe",
+    "rights": "© {year} Bocas by Locals. Bocas del Toro, Panama.",
+    "toDefine": "[DEFINIR]"
+  },
+  "whatsapp": {
+    "label": "Chat with us on WhatsApp",
+    "default": "Hi Bocas by Locals! I have a question.",
+    "experience": "Hi Bocas by Locals! I have a question about \"{title}\".",
+    "booking": "Hi Bocas by Locals! I need help with my booking.",
+    "bookingCode": "Hi Bocas by Locals! I have a question about my booking {code}."
+  },
+  "common": {
+    "from": "From",
+    "perPerson": "per person",
+    "perGroup": "per group",
+    "minutes": "{count} min",
+    "hours": "{count, plural, one {# hour} other {# hours}}",
+    "hoursMinutes": "{hours} h {minutes} min",
+    "people": "{count, plural, one {# person} other {# people}}",
+    "loading": "Loading…",
+    "close": "Close",
+    "back": "Back",
+    "seeAll": "See all experiences",
+    "learnMore": "Learn more",
+    "example": "Sample"
+  },
+  "notFound": {
+    "title": "This page drifted out to sea",
+    "body": "We couldn't find what you were looking for. It may have moved or never existed.",
+    "cta": "Back to home",
+    "secondary": "See experiences"
+  }
+}
