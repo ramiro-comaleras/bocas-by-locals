@@ -28,7 +28,7 @@ export default async function ProvidersPage({ searchParams }: PageProps<"/admin/
       {!providers?.length ? (
         <EmptyState>Todavía no hay proveedores.</EmptyState>
       ) : (
-        <div className="overflow-x-auto rounded-2xl bg-white shadow-card">
+        <div role="region" aria-label="Tabla de proveedores" tabIndex={0} className="overflow-x-auto rounded-2xl bg-white shadow-card">
           <table className="w-full min-w-[720px] text-left text-sm">
             <thead className="bg-arena-50 text-xs tracking-wide text-terracota uppercase">
               <tr>

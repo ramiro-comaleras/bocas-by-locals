@@ -45,7 +45,7 @@ export function BookingForm(props: Props) {
       <input type="hidden" name="people" value={props.people} />
 
       {state.status === "error" && state.formError ? (
-        <div role="alert" className="flex items-start gap-3 rounded-2xl bg-[#FDECEA] p-4 text-error">
+        <div role="alert" className="flex items-start gap-3 rounded-2xl bg-error-soft p-4 text-error">
           <AlertCircle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />
           <div>
             <p className="font-semibold">{t(`errors.${state.formError}`)}</p>
@@ -149,7 +149,7 @@ export function BookingForm(props: Props) {
             required
             aria-invalid={!!errors.acceptTerms}
             aria-describedby={errors.acceptTerms ? "acceptTerms-error" : undefined}
-            className="mt-0.5 h-6 w-6 shrink-0 rounded-md border-mar/40 accent-[#1F7A5C]"
+            className="mt-0.5 h-6 w-6 shrink-0 rounded-md border-mar/40 accent-palmera"
           />
           <span className="text-sm leading-relaxed">
             {t.rich("acceptTerms", {

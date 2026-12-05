@@ -44,7 +44,7 @@ function FieldError({ message }: { message?: string }) {
 
 function Counter({ value, max }: { value: string; max: number }) {
   return (
-    <span className={`text-xs ${value.length > max ? "font-bold text-error" : "text-mar/60"}`}>
+    <span className={`text-xs ${value.length > max ? "font-bold text-error" : "text-mar/75"}`}>
       {value.length}/{max}
     </span>
   );
@@ -188,7 +188,7 @@ export function ExperienceForm({
       <input type="hidden" name="payload" value={payload} />
 
       {state.status === "error" ? (
-        <p role="alert" className="flex items-center gap-2 rounded-2xl bg-[#FDECEA] p-3.5 font-semibold text-error">
+        <p role="alert" className="flex items-center gap-2 rounded-2xl bg-error-soft p-3.5 font-semibold text-error">
           <AlertCircle aria-hidden="true" className="h-5 w-5" />
           {state.message}
         </p>
@@ -261,7 +261,7 @@ export function ExperienceForm({
             <FieldError message={errors.slug} />
           </div>
           <label className="flex items-center gap-3">
-            <input type="checkbox" checked={values.featured} onChange={(e) => set("featured", e.target.checked)} className="h-5 w-5 accent-[#1F7A5C]" />
+            <input type="checkbox" checked={values.featured} onChange={(e) => set("featured", e.target.checked)} className="h-5 w-5 accent-palmera" />
             <span className="text-sm font-semibold">Destacada</span>
           </label>
           {number("sort_order", "Orden en el listado", "Menor número = aparece antes.")}
@@ -302,7 +302,7 @@ export function ExperienceForm({
                     name="pricing_mode_ui"
                     checked={values.pricing_mode === value}
                     onChange={() => set("pricing_mode", value as ExperienceFormValues["pricing_mode"])}
-                    className="h-5 w-5 accent-[#1F7A5C]"
+                    className="h-5 w-5 accent-palmera"
                   />
                   {label}
                 </label>
@@ -359,7 +359,7 @@ export function ExperienceForm({
                     type="checkbox"
                     checked={values.languages.includes(l.code)}
                     onChange={(e) => set("languages", e.target.checked ? [...values.languages, l.code] : values.languages.filter((x) => x !== l.code))}
-                    className="h-5 w-5 accent-[#1F7A5C]"
+                    className="h-5 w-5 accent-palmera"
                   />
                   {l.label}
                 </label>
@@ -442,7 +442,7 @@ export function ExperienceForm({
                     <button
                       type="button"
                       onClick={() => set("schedules", values.schedules.filter((_, i) => i !== index))}
-                      className="tap inline-flex items-center justify-center rounded-lg text-error hover:bg-[#FDECEA]"
+                      className="tap inline-flex items-center justify-center rounded-lg text-error hover:bg-error-soft"
                       aria-label={`Quitar horario ${index + 1}`}
                     >
                       <Trash2 aria-hidden="true" className="h-5 w-5" />
@@ -486,7 +486,7 @@ export function ExperienceForm({
               <button
                 type="button"
                 onClick={() => set("blackouts", values.blackouts.filter((_, i) => i !== index))}
-                className="tap inline-flex items-center justify-center rounded-lg text-error hover:bg-[#FDECEA]"
+                className="tap inline-flex items-center justify-center rounded-lg text-error hover:bg-error-soft"
                 aria-label="Quitar fecha bloqueada"
               >
                 <Trash2 aria-hidden="true" className="h-5 w-5" />

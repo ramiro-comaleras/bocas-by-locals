@@ -248,7 +248,7 @@ export default async function BookingDetailPage({ params, searchParams }: PagePr
             </form>
           </Card>
 
-          <p className="text-xs text-mar/60">Fecha de la experiencia: {shortDate(booking.date)}</p>
+          <p className="text-xs text-mar/75">Fecha de la experiencia: {shortDate(booking.date)}</p>
         </div>
       </div>
     </>

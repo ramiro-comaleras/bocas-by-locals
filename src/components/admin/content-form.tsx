@@ -68,7 +68,7 @@ export function ContentForm({ initial, experiences }: { initial: SiteSettings; e
     <form action={action} className="space-y-6 pb-28">
       <input type="hidden" name="payload" value={JSON.stringify(values)} />
       {state.status === "error" ? (
-        <p role="alert" className="flex items-center gap-2 rounded-2xl bg-[#FDECEA] p-3.5 font-semibold text-error">
+        <p role="alert" className="flex items-center gap-2 rounded-2xl bg-error-soft p-3.5 font-semibold text-error">
           <AlertCircle aria-hidden="true" className="h-5 w-5" />
           {state.message}
         </p>
@@ -95,7 +95,7 @@ export function ContentForm({ initial, experiences }: { initial: SiteSettings; e
               <div className="mt-2 flex gap-4">
                 {(["image", "video"] as const).map((type) => (
                   <label key={type} className="flex items-center gap-2">
-                    <input type="radio" name="hero_media_type" checked={values.hero.media_type === type} onChange={() => setHero({ media_type: type })} className="h-5 w-5 accent-[#1F7A5C]" />
+                    <input type="radio" name="hero_media_type" checked={values.hero.media_type === type} onChange={() => setHero({ media_type: type })} className="h-5 w-5 accent-palmera" />
                     {type === "image" ? "Foto" : "Video"}
                   </label>
                 ))}

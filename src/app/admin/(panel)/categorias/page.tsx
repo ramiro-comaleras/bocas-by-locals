@@ -73,7 +73,7 @@ export default async function CategoriesPage({ searchParams }: PageProps<"/admin
                 </ConfirmSubmit>
               </form>
             </div>
-            <p className="mt-2 text-xs text-mar/60">{count(c.id)} experiencia(s)</p>
+            <p className="mt-2 text-xs text-mar/75">{count(c.id)} experiencia(s)</p>
           </li>
         ))}
       </ul>

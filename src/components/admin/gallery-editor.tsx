@@ -44,7 +44,7 @@ function Row({
     >
       <button
         type="button"
-        className="tap hidden cursor-grab items-center justify-center rounded-lg text-mar/60 hover:bg-arena-50 sm:inline-flex"
+        className="tap hidden cursor-grab items-center justify-center rounded-lg text-mar/75 hover:bg-arena-50 sm:inline-flex"
         aria-label={`Arrastrar foto ${index + 1}`}
         {...attributes}
         {...listeners}
@@ -78,7 +78,7 @@ function Row({
         <button type="button" onClick={onCover} disabled={isCover} className="tap inline-flex items-center justify-center rounded-lg hover:bg-arena-50 disabled:opacity-30" aria-label="Usar como portada">
           <Star aria-hidden="true" className="h-4 w-4" />
         </button>
-        <button type="button" onClick={onRemove} className="tap inline-flex items-center justify-center rounded-lg text-error hover:bg-[#FDECEA]" aria-label="Quitar foto">
+        <button type="button" onClick={onRemove} className="tap inline-flex items-center justify-center rounded-lg text-error hover:bg-error-soft" aria-label="Quitar foto">
           <Trash2 aria-hidden="true" className="h-4 w-4" />
         </button>
       </div>
@@ -160,7 +160,7 @@ export function GalleryEditor({ items, onChange, coverUrl, onCoverChange }: Prop
           }}
         />
       </label>
-      <p className="mt-1 text-xs text-mar/65">Las fotos se achican en tu navegador antes de subirse. Arrastrá o usá las flechas para ordenar. La estrella elige la portada.</p>
+      <p className="mt-1 text-xs text-mar/75">Las fotos se achican en tu navegador antes de subirse. Arrastrá o usá las flechas para ordenar. La estrella elige la portada.</p>
       {error ? (
         <p role="alert" className="mt-1 text-sm font-semibold text-error">
           {error}

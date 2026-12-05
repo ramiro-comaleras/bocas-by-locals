@@ -157,7 +157,7 @@ export function BookingWidget(props: Props) {
                   <ChevronRight aria-hidden="true" className="h-5 w-5" />
                 </button>
               </div>
-              <div className="mt-2 grid grid-cols-7 text-center text-xs font-semibold text-mar/60" aria-hidden="true">
+              <div className="mt-2 grid grid-cols-7 text-center text-xs font-semibold text-mar/75" aria-hidden="true">
                 {weekdayNames.map((name, i) => (
                   <span key={i} className="py-1">
                     {name}

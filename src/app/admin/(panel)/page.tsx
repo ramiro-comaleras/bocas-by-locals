@@ -68,7 +68,7 @@ export default async function AdminHome() {
                     </span>
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-pill px-3 py-1 text-sm font-bold ${
-                        late ? "bg-[#FDECEA] text-error" : "bg-arena-50 text-mar"
+                        late ? "bg-error-soft text-error" : "bg-arena-50 text-mar"
                       }`}
                     >
                       {late ? <AlertTriangle aria-hidden="true" className="h-4 w-4" /> : null}

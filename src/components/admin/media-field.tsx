@@ -75,7 +75,7 @@ export function MediaField({
             />
           </label>
           {value ? (
-            <button type="button" onClick={() => onChange("")} className="tap inline-flex items-center gap-2 rounded-pill px-3 text-sm font-semibold text-error hover:bg-[#FDECEA]">
+            <button type="button" onClick={() => onChange("")} className="tap inline-flex items-center gap-2 rounded-pill px-3 text-sm font-semibold text-error hover:bg-error-soft">
               <Trash2 aria-hidden="true" className="h-4 w-4" /> Quitar
             </button>
           ) : null}

@@ -134,7 +134,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               <li key={step.title} className="relative rounded-card bg-white p-7 shadow-card">
                 <span
                   aria-hidden="true"
-                  className="font-display text-6xl leading-none font-extrabold text-turquesa/70"
+                  className="font-display text-6xl leading-none font-extrabold text-palmera"
                 >
                   {index + 1}
                 </span>

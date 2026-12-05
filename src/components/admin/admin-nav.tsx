@@ -45,7 +45,7 @@ export function AdminNav({ email, signOut }: { email: string; signOut: () => Pro
 
   const footer = (
     <div className="mt-auto border-t border-mar/10 pt-4">
-      <p className="truncate text-xs text-mar/65" title={email}>
+      <p className="truncate text-xs text-mar/75" title={email}>
         {email}
       </p>
       <div className="mt-2 flex flex-wrap gap-2">
@@ -66,7 +66,7 @@ export function AdminNav({ email, signOut }: { email: string; signOut: () => Pro
     <>
       {/* Celular */}
       <div className="sticky top-0 z-30 flex items-center justify-between border-b border-mar/10 bg-white px-4 py-2 lg:hidden">
-        <Link href="/admin" aria-label="Inicio del panel">
+        <Link href="/admin" aria-label="Bocas by Locals, inicio del panel">
           <Logo />
         </Link>
         <button
@@ -89,7 +89,7 @@ export function AdminNav({ email, signOut }: { email: string; signOut: () => Pro
 
       {/* Escritorio */}
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-6 border-r border-mar/10 bg-white p-5 lg:flex">
-        <Link href="/admin" aria-label="Inicio del panel">
+        <Link href="/admin" aria-label="Bocas by Locals, inicio del panel">
           <Logo />
         </Link>
         <nav aria-label="Panel">{links}</nav>

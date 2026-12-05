@@ -19,18 +19,19 @@ function SwitcherLink({ tone }: { tone: "light" | "dark" }) {
       locale={other}
       hrefLang={other}
       lang={other}
-      aria-label={t("switchTo")}
       className={`tap inline-flex items-center justify-center gap-1 rounded-pill px-3 text-sm font-semibold uppercase tracking-wide transition-colors ${
         tone === "light" ? "text-white hover:bg-white/15" : "text-mar hover:bg-arena-50"
       }`}
     >
-      <span aria-hidden="true" className="opacity-60">
+      <span aria-hidden="true" className="opacity-75">
         {locale}
       </span>
-      <span aria-hidden="true" className="opacity-40">
+      <span aria-hidden="true" className="opacity-75">
         /
       </span>
-      <span aria-hidden="true">{other}</span>
+      {/* El nombre accesible empieza con el texto visible ("ES"), así funciona también con control por voz */}
+      <span>{other}</span>
+      <span className="sr-only">, {t("switchTo")}</span>
     </Link>
   );
 }

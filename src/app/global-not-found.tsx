@@ -13,7 +13,7 @@ export default function GlobalNotFound() {
     <html lang="en" className={fontVariables}>
       <body className="flex min-h-dvh items-center justify-center bg-arena-50 p-6 text-center">
         <main>
-          <p className="font-display text-7xl font-extrabold text-turquesa" aria-hidden="true">
+          <p className="font-display text-7xl font-extrabold text-palmera" aria-hidden="true">
             404
           </p>
           <h1 className="mt-2 text-3xl">This page drifted out to sea</h1>

@@ -33,7 +33,7 @@ export function ProviderForm({ provider }: { provider?: Tables<"providers"> }) {
     <form action={action} className="max-w-3xl space-y-6">
       {provider ? <input type="hidden" name="id" value={provider.id} /> : null}
       {state.status === "error" ? (
-        <p role="alert" className="flex items-center gap-2 rounded-2xl bg-[#FDECEA] p-3.5 font-semibold text-error">
+        <p role="alert" className="flex items-center gap-2 rounded-2xl bg-error-soft p-3.5 font-semibold text-error">
           <AlertCircle aria-hidden="true" className="h-5 w-5" />
           {state.message}
         </p>
@@ -46,7 +46,7 @@ export function ProviderForm({ provider }: { provider?: Tables<"providers"> }) {
           {field("email", "Email (recibe los avisos con Confirmo / No puedo)", { defaultValue: provider?.email, inputMode: "email", type: "email" })}
           {field("commission_pct", "Comisión (%)", { defaultValue: provider?.commission_pct ?? 18, inputMode: "decimal", hint: "Se copia a cada reserva al momento de reservar." })}
           <label className="flex items-center gap-3 self-end pb-2">
-            <input type="checkbox" name="active" defaultChecked={provider?.active ?? true} className="h-5 w-5 accent-[#1F7A5C]" />
+            <input type="checkbox" name="active" defaultChecked={provider?.active ?? true} className="h-5 w-5 accent-palmera" />
             <span className="text-sm font-semibold">Activo (si se desactiva, sus experiencias no se pueden reservar)</span>
           </label>
         </div>

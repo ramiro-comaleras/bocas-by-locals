@@ -19,7 +19,7 @@ export default async function AdminLoginPage({ searchParams }: PageProps<"/admin
         <h1 className="mt-6 text-3xl">Entrar al panel</h1>
         <p className="mt-2 text-mar/80">Te mandamos un link mágico por email. No hace falta contraseña.</p>
         {error === "link" ? (
-          <p role="alert" className="mt-4 rounded-2xl bg-[#FDECEA] p-3 text-sm font-semibold text-error">
+          <p role="alert" className="mt-4 rounded-2xl bg-error-soft p-3 text-sm font-semibold text-error">
             El link venció o ya se usó. Pedí uno nuevo.
           </p>
         ) : null}

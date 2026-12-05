@@ -133,7 +133,7 @@ export default async function BookingsPage({ searchParams }: PageProps<"/admin/r
             </li>
           ))}
         </ul>
-        <div className="hidden overflow-x-auto rounded-2xl bg-white shadow-card lg:block">
+        <div role="region" aria-label="Tabla de reservas" tabIndex={0} className="hidden overflow-x-auto rounded-2xl bg-white shadow-card lg:block">
           <table className="w-full min-w-[860px] text-left text-sm">
             <thead className="bg-arena-50 text-xs tracking-wide text-terracota uppercase">
               <tr>
@@ -161,7 +161,7 @@ export default async function BookingsPage({ searchParams }: PageProps<"/admin/r
                   <td className="px-4 py-3">{lookups.experienceName(b.experience_id)}</td>
                   <td className="px-4 py-3">
                     {b.customer_name}
-                    <span className="block text-xs text-mar/65">{b.customer_email}</span>
+                    <span className="block text-xs text-mar/75">{b.customer_email}</span>
                   </td>
                   <td className="px-4 py-3 text-right">{b.people}</td>
                   <td className="px-4 py-3 text-right font-semibold">{formatMoney(b.total_cents, "es")}</td>

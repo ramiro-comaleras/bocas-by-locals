@@ -88,18 +88,24 @@ export default async function BookPage({ params, searchParams }: PageProps<"/[lo
               <p className="mt-1 font-display text-2xl font-extrabold">{experience.title}</p>
               <dl className="mt-5 space-y-3">
                 <div className="flex items-center gap-3">
-                  <CalendarDays aria-hidden="true" className="h-5 w-5 text-palmera" />
-                  <dt className="sr-only">{t("date")}</dt>
-                  <dd >{formatLongDate(date, locale)}</dd>
+                  <dt className="flex items-center">
+                    <CalendarDays aria-hidden="true" className="h-5 w-5 text-palmera" />
+                    <span className="sr-only">{t("date")}</span>
+                  </dt>
+                  <dd>{formatLongDate(date, locale)}</dd>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Clock aria-hidden="true" className="h-5 w-5 text-palmera" />
-                  <dt className="sr-only">{t("time")}</dt>
+                  <dt className="flex items-center">
+                    <Clock aria-hidden="true" className="h-5 w-5 text-palmera" />
+                    <span className="sr-only">{t("time")}</span>
+                  </dt>
                   <dd>{formatTime(time, locale)}</dd>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Users aria-hidden="true" className="h-5 w-5 text-palmera" />
-                  <dt className="sr-only">{t("people")}</dt>
+                  <dt className="flex items-center">
+                    <Users aria-hidden="true" className="h-5 w-5 text-palmera" />
+                    <span className="sr-only">{t("people")}</span>
+                  </dt>
                   <dd>{people}</dd>
                 </div>
               </dl>

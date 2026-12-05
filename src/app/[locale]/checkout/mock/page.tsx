@@ -62,7 +62,7 @@ export default async function MockCheckoutPage({ params, searchParams }: PagePro
 
       {expired ? (
         <div className="mt-8">
-          <p role="alert" className="rounded-2xl bg-[#FDECEA] p-4 font-semibold text-error">
+          <p role="alert" className="rounded-2xl bg-error-soft p-4 font-semibold text-error">
             {t("mockExpired")}
           </p>
           <Link href={experience ? `/experiences/${experience.slug}` : "/experiences"} className={buttonClasses("primary", "lg", "mt-4")}>

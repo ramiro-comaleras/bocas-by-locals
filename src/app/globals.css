@@ -21,6 +21,18 @@
   --color-blanco: #ffffff;
   --color-error: #a3241b;
   --color-ok: #1f7a5c;
+  /* Estados del panel (fondo suave + texto con contraste AA) */
+  --color-ok-soft: #ddefe6;
+  --color-ok-strong: #155b3f;
+  --color-warn-soft: #ffe7d6;
+  --color-error-soft: #fdecea;
+  --color-neutral-soft: #eef1f2;
+  --color-neutral-strong: #3d545b;
+  --color-violet-soft: #ede7f6;
+  --color-violet-strong: #4a2f7a;
+  --color-sand-soft: #f1e9da;
+  --color-error-700: #8a1d15;
+  --color-panel: #f4f8f7; /* Fondo del panel de administración */
 
   /* Formas */
   --radius-card: 1.625rem; /* 26 px */

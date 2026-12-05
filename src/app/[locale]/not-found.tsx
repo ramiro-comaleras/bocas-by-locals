@@ -9,7 +9,7 @@ export default function NotFound() {
     <section className="bg-arena-50">
       <div className="container-page flex min-h-[70vh] flex-col items-center justify-center py-20 text-center">
         <IslandIllustration className="h-44 w-auto md:h-56" />
-        <p className="mt-6 font-display text-6xl font-extrabold text-turquesa md:text-7xl" aria-hidden="true">
+        <p className="mt-6 font-display text-6xl font-extrabold text-palmera md:text-7xl" aria-hidden="true">
           404
         </p>
         <h1 className="mt-2 max-w-xl text-3xl md:text-4xl">{t("title")}</h1>

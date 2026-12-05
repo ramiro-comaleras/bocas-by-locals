@@ -13,7 +13,7 @@ export const viewport: Viewport = { themeColor: "#0B3C49", width: "device-width"
 export default function AdminRootLayout({ children }: LayoutProps<"/admin">) {
   return (
     <html lang="es" className={fontVariables}>
-      <body className="min-h-dvh bg-[#F4F8F7] text-mar">{children}</body>
+      <body className="min-h-dvh bg-panel text-mar">{children}</body>
     </html>
   );
 }

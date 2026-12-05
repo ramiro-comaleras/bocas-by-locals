@@ -68,9 +68,9 @@ export default async function PayoutsPage({ searchParams }: PageProps<"/admin/li
         <div className="space-y-6">
           {groups.map((group) => (
             <Card key={group.provider.id} title={group.provider.name}>
-              <div className="overflow-x-auto">
+              <div role="region" aria-label={`Reservas a liquidar de ${group.provider.name}`} tabIndex={0} className="overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead className="text-xs tracking-wide text-mar/65 uppercase">
+                  <thead className="text-xs tracking-wide text-mar/75 uppercase">
                     <tr>
                       <th scope="col" className="py-2 pr-3">Reserva</th>
                       <th scope="col" className="py-2 pr-3">Fecha</th>
@@ -96,7 +96,7 @@ export default async function PayoutsPage({ searchParams }: PageProps<"/admin/li
                         </td>
                         <td className="py-2 pr-3 text-right tabular-nums">{money(b.total_cents)}</td>
                         <td className="py-2 pr-3 text-right tabular-nums">
-                          {money(b.commission_cents)} <span className="text-mar/60">({b.commission_pct}%)</span>
+                          {money(b.commission_cents)} <span className="text-mar/75">({b.commission_pct}%)</span>
                         </td>
                         <td className="py-2 text-right font-semibold tabular-nums">{money(b.provider_amount_cents)}</td>
                       </tr>
@@ -162,9 +162,9 @@ export default async function PayoutsPage({ searchParams }: PageProps<"/admin/li
         {payouts.length === 0 ? (
           <EmptyState>Todavía no registraste pagos a proveedores.</EmptyState>
         ) : (
-          <div className="overflow-x-auto">
+          <div role="region" aria-label="Pagos registrados" tabIndex={0} className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">
-              <thead className="text-xs tracking-wide text-mar/65 uppercase">
+              <thead className="text-xs tracking-wide text-mar/75 uppercase">
                 <tr>
                   <th scope="col" className="py-2 pr-3">Proveedor</th>
                   <th scope="col" className="py-2 pr-3">Período</th>
@@ -188,7 +188,7 @@ export default async function PayoutsPage({ searchParams }: PageProps<"/admin/li
                     <td className="py-2 pr-3 whitespace-nowrap">{dateTime(p.paid_at)}</td>
                     <td className="py-2">
                       {p.reference ?? "—"}
-                      {p.notes ? <span className="block text-xs text-mar/65">{p.notes}</span> : null}
+                      {p.notes ? <span className="block text-xs text-mar/75">{p.notes}</span> : null}
                     </td>
                   </tr>
                 ))}

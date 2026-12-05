@@ -98,12 +98,12 @@ export async function ExperienceView({
         <div className="space-y-8">
           <dl className="grid gap-4 sm:grid-cols-2">
             {facts.map((fact) => (
-              <div key={fact.label} className="flex items-start gap-3 rounded-2xl border border-mar/10 p-4">
-                <fact.icon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-palmera" />
-                <div>
-                  <dt className="text-xs font-semibold tracking-wide text-terracota uppercase">{fact.label}</dt>
-                  <dd className="mt-0.5 font-medium">{fact.value}</dd>
-                </div>
+              <div key={fact.label} className="relative rounded-2xl border border-mar/10 p-4 pl-12">
+                <dt className="text-xs font-semibold tracking-wide text-terracota uppercase">
+                  <fact.icon aria-hidden="true" className="absolute top-4 left-4 h-5 w-5 text-palmera" />
+                  {fact.label}
+                </dt>
+                <dd className="mt-0.5 font-medium">{fact.value}</dd>
               </div>
             ))}
           </dl>
