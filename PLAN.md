@@ -60,10 +60,10 @@ Lista de tareas derivada de los hitos de la sección 12 del prompt. Se marca `[x
 - [x] Liquidaciones + CSV + marcar pagado
 
 ## H7 · Pulido
-- [ ] Rendimiento y accesibilidad (Lighthouse móvil ≥ 90)
-- [ ] Tests unitarios, de webhook, de integración (base) y e2e
-- [ ] README no técnico en español
-- [ ] Preparación para Vercel
-- [ ] Informe final en PROGRESS.md
+- [x] Rendimiento y accesibilidad (Lighthouse móvil ≥ 90)
+- [x] Tests unitarios, de webhook, de integración (base) y e2e
+- [x] README no técnico en español
+- [x] Preparación para Vercel
+- [x] Informe final en PROGRESS.md
 
 Al cerrar cada hito: `npm run typecheck && npm run lint && npm test && npm run build`, commit y actualización de PROGRESS.md.

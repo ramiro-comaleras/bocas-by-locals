@@ -143,7 +143,7 @@ export default async function BookingDetailPage({ params, searchParams }: PagePr
                     {typeof payload.text === "string" || payload.error || payload.reason || payload.channels ? (
                       <details className="mt-1">
                         <summary className="cursor-pointer text-xs font-semibold text-palmera">Ver detalle</summary>
-                        <pre className="mt-2 max-h-72 overflow-auto rounded-lg bg-white p-2 text-xs whitespace-pre-wrap">
+                        <pre tabIndex={0} className="mt-2 max-h-72 overflow-auto rounded-lg bg-white p-2 text-xs whitespace-pre-wrap">
                           {typeof payload.text === "string" ? payload.text : JSON.stringify(payload, null, 2)}
                         </pre>
                       </details>

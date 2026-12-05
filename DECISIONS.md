@@ -23,6 +23,12 @@ Decisiones tomadas donde la especificación no decía nada o había que elegir. 
 16. **Vista previa de experiencias** dentro del panel (`/admin/experiencias/[id]/vista-previa?lang=en|es`), con el mismo componente que la ficha pública, para revisar borradores sin publicarlos.
 17. **Fotos achicadas en el navegador** (lado mayor ≤ 2000 px, WebP) antes de subirlas; si el WebP sale más pesado que el original, se sube el original.
 
+## Despliegue y operación
+18. **Tareas programadas en `vercel.json` cada hora**, como pide la especificación. El plan gratis (Hobby) de Vercel solo admite tareas diarias y rechaza el deploy si hay una más frecuente, así que se dejó lista una alternativa gratuita con GitHub Actions (`.github/workflows/cron.yml`, desactivada por defecto) y los pasos en el README. Las cuatro tareas son idempotentes: si una corre dos veces, no manda nada repetido.
+19. **WhatsApp Cloud API** con la versión de la Graph API configurable (`WHATSAPP_GRAPH_VERSION`, por defecto `v27.0`) para no tener que tocar código cuando Meta retire una versión. La plantilla recibe código, experiencia, fecha, hora, personas y link de confirmación; el "No puedo" sigue por email.
+20. **Colores de estado del panel como tokens** en `globals.css` (`ok-soft`, `warn-soft`, etc.), con texto que cumple contraste AA sobre cada fondo. No quedan colores sueltos en los componentes.
+21. **Accesibilidad verificada en cada cambio** con un test e2e de axe (WCAG 2.1 A/AA) sobre el sitio y el panel, además de Lighthouse.
+
 ## Pruebas
 12. **Entorno local sin Docker** (`scripts/dev-stack`): en el entorno donde se construyó no había Docker ni acceso a Supabase, y ejecutar binarios descargados (PostgREST/GoTrue) no estaba permitido. Se escribió un emulador propio y chico de la API de Supabase en Node (REST con RLS real por rol, magic link, storage) sobre un Postgres local. Es solo para pruebas; con Supabase real no se usa. Las migraciones además se validaron en el proyecto real de Supabase.
 

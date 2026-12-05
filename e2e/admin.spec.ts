@@ -39,29 +39,60 @@ test("sin sesión, el panel pide entrar", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /Entrar al panel/ })).toBeVisible();
 });
 
-test("editar el hero del home y verlo publicado", async ({ page }) => {
+test("cambiar el hero (texto y foto) y las destacadas del home", async ({ page }) => {
   await login(page, "/admin/contenido");
   const title = page.getByLabel("Título").first();
   const original = await title.inputValue();
   const marker = `Prueba e2e ${Date.now()}`;
 
+  const mediaLink = page.locator('input[placeholder^="…o pegá un link"]').first();
+  const originalMedia = await mediaLink.inputValue();
+
   await title.fill(marker);
+  // Nueva foto del hero subida desde el panel
+  await page.locator('input[type="file"]').first().setInputFiles({ name: "hero.png", mimeType: "image/png", buffer: PNG });
+  await expect(mediaLink).toHaveValue(/\/media\/hero\//);
+  const heroUrl = await mediaLink.inputValue();
+  // Sacar la primera destacada
+  const featuredCard = () => page.locator("section").filter({ has: page.getByRole("heading", { name: "Experiencias destacadas" }) });
+  const firstFeatured = featuredCard().locator("ol li").first();
+  const removedTitle = (await firstFeatured.locator("span.flex-1").innerText()).trim();
+  await firstFeatured.getByRole("button", { name: "Quitar de destacadas" }).click();
   await page.getByRole("button", { name: "Guardar contenido" }).click();
   await expect(page.getByText("Contenido guardado")).toBeVisible();
+
   await page.goto("/es");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(marker);
+  const heroFile = heroUrl.split("/").pop()!;
+  await expect(page.locator(`img[src*="${encodeURIComponent(heroFile)}"], img[src*="${heroFile}"]`).first()).toBeAttached();
+  await expect(page.locator("#featured-title").locator("xpath=ancestor::section[1]").getByText(removedTitle)).toHaveCount(0);
 
   // Dejarlo como estaba
   await page.goto("/admin/contenido");
   await page.getByLabel("Título").first().fill(original);
+  await page.locator('input[placeholder^="…o pegá un link"]').first().fill(originalMedia);
+  await page.getByLabel("Agregar destacada").selectOption({ label: removedTitle });
+  const featuredItems = featuredCard().locator("ol li");
+  // Volver a ponerla primera
+  for (let i = (await featuredItems.count()) - 1; i > 0; i--) await featuredItems.nth(i).getByRole("button", { name: "Subir" }).click();
   await page.getByRole("button", { name: "Guardar contenido" }).click();
   await expect(page.getByText("Contenido guardado")).toBeVisible();
 });
 
-test("crear una experiencia con foto, publicarla y verla en el sitio", async ({ page }) => {
-  const slug = `e2e-${Date.now()}`;
-  await login(page, "/admin/experiencias/nueva");
-  await page.locator("#f-provider").selectOption(PROVIDER_ID);
+test("crear proveedor y experiencia con foto, publicarla y verla en inglés y español", async ({ page }) => {
+  const stamp = Date.now();
+  const slug = `e2e-${stamp}`;
+  const providerName = `Proveedor e2e ${stamp}`;
+
+  await login(page, "/admin/proveedores/nuevo");
+  await page.getByLabel("Nombre del proveedor").fill(providerName);
+  await page.getByLabel(/^Email/).fill(`proveedor-${stamp}@example.com`);
+  await page.getByLabel("WhatsApp").fill("+50761234567");
+  await page.getByRole("button", { name: "Guardar proveedor" }).click();
+  await expect(page.getByText(`Proveedor "${providerName}" guardado.`)).toBeVisible();
+
+  await page.goto("/admin/experiencias/nueva");
+  await page.locator("#f-provider").selectOption({ label: providerName });
   await page.locator("#f-slug").fill(slug);
   await page.locator("#f-title_es").fill("Tour de prueba e2e");
   await page.getByRole("tab", { name: "English" }).click();
@@ -80,6 +111,9 @@ test("crear una experiencia con foto, publicarla y verla en el sitio", async ({ 
   await page.goto(`/en/experiences/${slug}`);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("E2E test tour");
   await expect(page.getByText("Book this experience").first()).toBeVisible();
+  await expect(page.getByText(providerName)).toBeVisible();
+  await page.goto(`/es/experiences/${slug}`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tour de prueba e2e");
 
   // Limpieza: archivarla para que no quede en el catálogo
   await admin.from("experiences").update({ status: "archived" }).eq("slug", slug);
@@ -156,4 +190,58 @@ test("exportes CSV del panel", async ({ page }) => {
   const denied = await anonymous.request.get(new URL("/admin/reservas/export", page.url()).toString());
   expect(denied.status()).toBe(401);
   await anonymous.close();
+});
+
+async function insertPaidBooking(code: string) {
+  const { data, error } = await admin
+    .from("bookings")
+    .insert({
+      code,
+      experience_id: EXPERIENCE_ID,
+      provider_id: PROVIDER_ID,
+      date: "2099-01-15",
+      start_time: "09:00",
+      people: 1,
+      unit_price_cents: 1000,
+      total_cents: 1000,
+      commission_pct: 18,
+      commission_cents: 180,
+      provider_amount_cents: 820,
+      status: "paid_pending_confirmation",
+      customer_name: "E2E Panel",
+      customer_email: "panel@example.com",
+      customer_whatsapp: "+50760000000",
+      stripe_payment_intent_id: `mock_pi_${code}`,
+      paid_at: new Date().toISOString(),
+    })
+    .select("id")
+    .single();
+  expect(error).toBeNull();
+  return data!.id as string;
+}
+
+test("panel: marcar no disponible alerta a las admins y el reembolso funciona", async ({ page }) => {
+  const code = `BBL-R${Date.now().toString(36).slice(-4).toUpperCase()}`;
+  const id = await insertPaidBooking(code);
+  await login(page, `/admin/reservas/${id}`);
+  await expect(page.getByRole("heading", { name: new RegExp(code) })).toBeVisible();
+
+  await page.getByLabel("Motivo (opcional)").fill("Lancha en mantenimiento");
+  await page.getByRole("button", { name: "Marcar “no disponible”" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Marcar no disponible" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Marcada como no disponible" })).toBeVisible();
+
+  await page.getByLabel("Nota del reembolso (opcional)").fill("Sin alternativa");
+  await page.getByRole("button", { name: "Cancelar y devolver" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Sí, devolver" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Reembolso hecho en Stripe" })).toBeVisible();
+
+  const { data: booking } = await admin.from("bookings").select("status").eq("id", id).single();
+  expect(booking?.status).toBe("refunded");
+  const { data: events } = await admin.from("booking_events").select("type,payload").eq("booking_id", id);
+  const kinds = (events ?? []).map((e) => `${e.type}:${(e.payload as { kind?: string } | null)?.kind ?? ""}`);
+  expect(kinds.some((k) => k.startsWith("declined"))).toBe(true);
+  expect(kinds.some((k) => k.startsWith("refunded"))).toBe(true);
+  expect(kinds.some((k) => k.includes("admin_declined"))).toBe(true);
+  expect(kinds.some((k) => k.includes("customer_unavailable"))).toBe(true);
 });
