@@ -3,7 +3,8 @@
 Para retomar: "Leé PROGRESS.md y PLAN.md y continuá desde donde quedaste".
 
 ## Estado actual
-- **Fase 0 terminada** (H1 a H7). No se desplegó nada: queda listo para Vercel.
+- **Fase 0 terminada** (H1 a H7).
+- **Publicado en Vercel** (pedido explícito, plan Pro): proyecto `bocas-by-locals` del equipo "Ramiro's projects", producción en <https://bocas-by-locals.vercel.app>. Variables cargadas: Supabase URL y anon, `NEXT_PUBLIC_SITE_URL`, `PAYMENTS_MODE=stripe`, `ADMIN_EMAILS`, `BOOKING_TOKEN_SECRET` y `CRON_SECRET` (generados). **Faltan** `SUPABASE_SERVICE_ROLE_KEY` (sin ella no hay calendario, reservas ni panel), las claves de Stripe y las de Resend. La protección de Vercel (Vercel Authentication) está activa en todas las URLs `.vercel.app`: solo entra quien tiene sesión en el equipo de Vercel.
 - Repositorio: `github.com/ramiro-comaleras/bocas-by-locals` (privado, rama `main`).
 - Supabase: proyecto `awsgpkuiubqyerpxmxln` con migraciones y contenido `[EJEMPLO]` aplicados.
 
