@@ -51,13 +51,13 @@ Lista de tareas derivada de los hitos de la sección 12 del prompt. Se marca `[x
 - [x] Crons: alerta 2 h, recordatorio, completar, limpiar vencidas; `vercel.json`
 
 ## H6 · Panel de administración
-- [ ] Login magic link + lista blanca `ADMIN_EMAILS`
-- [ ] Inicio: hoy/mañana, pendientes con tiempo, ventas y comisiones del mes
-- [ ] Reservas: tabla, filtros, búsqueda, CSV, detalle, historial, acciones
-- [ ] Experiencias: crear/editar/duplicar/publicar/archivar, EN/ES, fotos, horarios, bloqueos, vista previa
-- [ ] Proveedores y categorías
-- [ ] Contenido del home
-- [ ] Liquidaciones + CSV + marcar pagado
+- [x] Login magic link + lista blanca `ADMIN_EMAILS`
+- [x] Inicio: hoy/mañana, pendientes con tiempo, ventas y comisiones del mes
+- [x] Reservas: tabla, filtros, búsqueda, CSV, detalle, historial, acciones
+- [x] Experiencias: crear/editar/duplicar/publicar/archivar, EN/ES, fotos, horarios, bloqueos, vista previa
+- [x] Proveedores y categorías
+- [x] Contenido del home
+- [x] Liquidaciones + CSV + marcar pagado
 
 ## H7 · Pulido
 - [ ] Rendimiento y accesibilidad (Lighthouse móvil ≥ 90)

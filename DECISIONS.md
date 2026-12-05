@@ -17,6 +17,12 @@ Decisiones tomadas donde la especificación no decía nada o había que elegir. 
 10. **Historial de migraciones alineado**: en el proyecto en la nube, las migraciones se aplicaron con el conector y después se renombró su versión a la del archivo (`20261204000001`...), así `supabase db push` no intenta reaplicarlas.
 11. **Errores de la función de reserva** con mensajes `BBL:<CODIGO>` que la app traduce a textos amables en EN/ES.
 
+## Panel
+14. **Login del panel**: el formulario responde lo mismo exista o no el email (no revela quién es admin) y solo manda el magic link a direcciones de `ADMIN_EMAILS`. Aun así, cada página y cada acción del servidor vuelve a llamar a `requireAdmin()`: la lista blanca manda, no la sesión.
+15. **Liquidaciones solo de tours que ya ocurrieron**: se listan reservas completadas, o confirmadas de días anteriores (por si la tarea programada no corrió). Un tour que todavía no pasó puede terminar reembolsado, así que no se paga por adelantado. El registro del pago es una sola transacción SQL (`mark_payout_paid`) que rechaza el pago si alguna reserva cambió mientras se miraba la página.
+16. **Vista previa de experiencias** dentro del panel (`/admin/experiencias/[id]/vista-previa?lang=en|es`), con el mismo componente que la ficha pública, para revisar borradores sin publicarlos.
+17. **Fotos achicadas en el navegador** (lado mayor ≤ 2000 px, WebP) antes de subirlas; si el WebP sale más pesado que el original, se sube el original.
+
 ## Pruebas
 12. **Entorno local sin Docker** (`scripts/dev-stack`): en el entorno donde se construyó no había Docker ni acceso a Supabase, y ejecutar binarios descargados (PostgREST/GoTrue) no estaba permitido. Se escribió un emulador propio y chico de la API de Supabase en Node (REST con RLS real por rol, magic link, storage) sobre un Postgres local. Es solo para pruebas; con Supabase real no se usa. Las migraciones además se validaron en el proyecto real de Supabase.
 
