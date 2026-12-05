@@ -73,9 +73,11 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <LanguageSwitcher tone={transparent ? "light" : "dark"} />
-          <Link href="/experiences" className={buttonClasses("primary", "sm", "hidden lg:inline-flex")}>
-            {t("bookNow")}
-          </Link>
+          <span className="hidden lg:inline-flex">
+            <Link href="/experiences" className={buttonClasses("primary", "sm")}>
+              {t("bookNow")}
+            </Link>
+          </span>
           <Dialog.Root open={open} onOpenChange={setOpen}>
             <Dialog.Trigger
               className={`tap inline-flex items-center justify-center rounded-pill md:hidden ${

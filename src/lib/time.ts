@@ -64,15 +64,20 @@ export function lastDayOfMonth(date: IsoDate): IsoDate {
   return `${date.slice(0, 7)}-${pad(last)}`;
 }
 
-/** "sábado 12 de diciembre de 2026" / "Saturday, December 12, 2026" */
+/** Mayúscula solo en la primera letra ("Sábado, 12 de diciembre"). */
+export function capitalizeFirst(text: string): string {
+  return text.charAt(0).toLocaleUpperCase() + text.slice(1);
+}
+
+/** "Sábado, 12 de diciembre de 2026" / "Saturday, December 12, 2026" */
 export function formatLongDate(date: IsoDate, locale: string): string {
-  return new Intl.DateTimeFormat(locale === "es" ? "es-PA" : "en-US", {
+  return capitalizeFirst(new Intl.DateTimeFormat(locale === "es" ? "es-PA" : "en-US", {
     weekday: "long",
     day: "numeric",
     month: "long",
     year: "numeric",
     timeZone: "UTC",
-  }).format(panamaToUtc(date, "12:00"));
+  }).format(panamaToUtc(date, "12:00")));
 }
 
 export function formatShortDate(date: IsoDate, locale: string): string {

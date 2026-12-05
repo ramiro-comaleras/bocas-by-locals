@@ -20,7 +20,7 @@ export function Logo({ className = "", tone = "dark" }: LogoProps) {
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <LogoMark />
       <span
-        className={`font-display text-[1.15rem] leading-none font-extrabold tracking-tight ${
+        className={`font-display text-[1.15rem] leading-none font-extrabold tracking-tight whitespace-nowrap ${
           tone === "light" ? "text-white" : "text-mar"
         }`}
       >

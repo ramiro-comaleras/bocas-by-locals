@@ -1,0 +1,29 @@
+# Alternativa GRATIS a Vercel Cron si el plan de Vercel no permite tareas cada hora.
+# Para activarla:
+#   1. En GitHub → Settings → Secrets and variables → Actions, crear:
+#        SITE_URL     (ej. https://bocasbylocals.com, sin barra final)
+#        CRON_SECRET  (el mismo valor que en Vercel)
+#   2. Descomentar las dos líneas de "schedule" de abajo.
+#   3. Sacar "crons" de vercel.json para que no corran dos veces.
+name: Tareas programadas (cada hora)
+
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "5 * * * *"
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Llamar a los endpoints de cron
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          for job in provider-overdue reminders complete expire-pending; do
+            echo "→ $job"
+            curl --fail-with-body -sS -H "Authorization: Bearer $CRON_SECRET" "$SITE_URL/api/cron/$job"
+            echo
+          done

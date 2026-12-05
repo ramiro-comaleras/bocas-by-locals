@@ -12,43 +12,43 @@ Lista de tareas derivada de los hitos de la sección 12 del prompt. Se marca `[x
 - [x] `.env.example` comentado, `.gitignore`, git
 
 ## H2 · Base de datos
-- [ ] Migraciones: providers, categories, experiences, schedules, blackouts, bookings, booking_events, payouts, site_settings
-- [ ] Tablas de soporte: stripe_events (idempotencia), used_provider_tokens (un solo uso), rate_limits
-- [ ] RLS: lectura pública solo de lo publicado; nada sensible desde el cliente
-- [ ] Bucket `media` público para lectura
-- [ ] Función `create_pending_booking` con bloqueo (sin sobreventa)
-- [ ] Semilla `[EJEMPLO]`: 8 categorías, 1 proveedor, 3 experiencias
-- [ ] Tipos TypeScript de la base
-- [ ] Clientes Supabase: público (anon), servidor con sesión, admin (service role)
-- [ ] Entorno local sin Docker para pruebas (Postgres + PostgREST + GoTrue + storage mínimo)
-- [ ] Aplicar migraciones y semilla al proyecto Supabase en la nube
+- [x] Migraciones: providers, categories, experiences, schedules, blackouts, bookings, booking_events, payouts, site_settings
+- [x] Tablas de soporte: stripe_events (idempotencia), used_provider_tokens (un solo uso), rate_limits
+- [x] RLS: lectura pública solo de lo publicado; nada sensible desde el cliente
+- [x] Bucket `media` público para lectura
+- [x] Función `create_pending_booking` con bloqueo (sin sobreventa)
+- [x] Semilla `[EJEMPLO]`: 8 categorías, 1 proveedor, 3 experiencias
+- [x] Tipos TypeScript de la base
+- [x] Clientes Supabase: público (anon), servidor con sesión, admin (service role)
+- [x] Entorno local sin Docker para pruebas (Postgres + PostgREST + GoTrue + storage mínimo)
+- [x] Aplicar migraciones y semilla al proyecto Supabase en la nube
 
 ## H3 · Sitio público
-- [ ] Home: hero editable, chips, destacadas, cómo funciona, por qué, about/FAQ teaser, CTA, reseñas ocultas
-- [ ] `/experiences` con filtros (categoría, duración, precio) y orden
-- [ ] `/experiences/[slug]`: galería con lightbox, datos clave, detalle, proveedor, widget, relacionadas
-- [ ] `/about`, `/faq`, `/contact`, `/terms`, `/privacy`, `/cancellation-policy`
-- [ ] 404 con identidad de marca
-- [ ] Botón flotante de WhatsApp con mensaje según página
-- [ ] `?ref=` → cookie 30 días → `bookings.source_ref`
-- [ ] SEO: metadata, hreflang, OG, sitemap, robots, JSON-LD
+- [x] Home: hero editable, chips, destacadas, cómo funciona, por qué, about/FAQ teaser, CTA, reseñas ocultas
+- [x] `/experiences` con filtros (categoría, duración, precio) y orden
+- [x] `/experiences/[slug]`: galería con lightbox, datos clave, detalle, proveedor, widget, relacionadas
+- [x] `/about`, `/faq`, `/contact`, `/terms`, `/privacy`, `/cancellation-policy`
+- [x] 404 con identidad de marca
+- [x] Botón flotante de WhatsApp con mensaje según página
+- [x] `?ref=` → cookie 30 días → `bookings.source_ref`
+- [x] SEO: metadata, hreflang, OG, sitemap, robots, JSON-LD
 
 ## H4 · Reserva y pago
-- [ ] API de disponibilidad (120 días, horarios, bloqueos, anticipación, cupo)
-- [ ] Widget de reserva (fijo en escritorio, barra inferior en móvil)
-- [ ] Formulario `/[locale]/book/[slug]` con honeypot y términos
-- [ ] Server Action: zod, límite de intentos, recálculo en el servidor, reserva `pending_payment`
-- [ ] Stripe Checkout Session (30 min, idioma, metadata)
-- [ ] Modo mock (bloqueado en producción)
-- [ ] Webhook con firma e idempotencia: completed / expired / charge.refunded
-- [ ] Páginas de éxito y cancelación
+- [x] API de disponibilidad (120 días, horarios, bloqueos, anticipación, cupo)
+- [x] Widget de reserva (fijo en escritorio, barra inferior en móvil)
+- [x] Formulario `/[locale]/book/[slug]` con honeypot y términos
+- [x] Server Action: zod, límite de intentos, recálculo en el servidor, reserva `pending_payment`
+- [x] Stripe Checkout Session (30 min, idioma, metadata)
+- [x] Modo mock (bloqueado en producción)
+- [x] Webhook con firma e idempotencia: completed / expired / charge.refunded
+- [x] Páginas de éxito y cancelación
 
 ## H5 · Notificaciones
-- [ ] React Email: viajero (pago recibido, confirmada, recordatorio, no disponible/reembolso), proveedor, admins
-- [ ] Envío con Resend; sin clave → consola + historial; `DEV_EMAIL_OVERRIDE`
-- [ ] Tokens HMAC para proveedor (48 h, un solo uso) y página `/p/[token]`
-- [ ] `notifyProvider()` con canales (email, WhatsApp Cloud API opcional)
-- [ ] Crons: alerta 2 h, recordatorio, completar, limpiar vencidas; `vercel.json`
+- [x] React Email: viajero (pago recibido, confirmada, recordatorio, no disponible/reembolso), proveedor, admins
+- [x] Envío con Resend; sin clave → consola + historial; `DEV_EMAIL_OVERRIDE`
+- [x] Tokens HMAC para proveedor (48 h, un solo uso) y página `/p/[token]`
+- [x] `notifyProvider()` con canales (email, WhatsApp Cloud API opcional)
+- [x] Crons: alerta 2 h, recordatorio, completar, limpiar vencidas; `vercel.json`
 
 ## H6 · Panel de administración
 - [ ] Login magic link + lista blanca `ADMIN_EMAILS`

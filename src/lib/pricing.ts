@@ -41,6 +41,7 @@ export function formatMoney(cents: number, locale = "en"): string {
   return new Intl.NumberFormat(locale === "es" ? "es-PA" : "en-US", {
     style: "currency",
     currency: "USD",
+    currencyDisplay: "narrowSymbol",
     minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
     maximumFractionDigits: 2,
   }).format(cents / 100);
