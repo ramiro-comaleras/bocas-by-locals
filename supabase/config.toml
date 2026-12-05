@@ -1,0 +1,53 @@
+# Configuración para Supabase local con Docker: `npx supabase start`.
+# (El proyecto en la nube se configura desde el dashboard; ver README.)
+project_id = "bocas-by-locals"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[studio]
+enabled = true
+port = 54323
+
+[inbucket]
+# Bandeja de emails local (magic links): http://127.0.0.1:54324
+enabled = true
+port = 54324
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = [
+  "http://localhost:3000/auth/callback",
+  "http://localhost:3000/auth/confirm",
+  "http://127.0.0.1:3000/auth/callback",
+  "http://127.0.0.1:3000/auth/confirm",
+]
+jwt_expiry = 3600
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = false
+
+# Magic link con token_hash: funciona aunque el link se abra en otro navegador o dispositivo.
+[auth.email.template.magic_link]
+subject = "Tu acceso al panel de Bocas by Locals"
+content_path = "./supabase/templates/magic_link.html"

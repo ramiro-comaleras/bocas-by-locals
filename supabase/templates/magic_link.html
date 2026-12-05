@@ -1,0 +1,12 @@
+<!-- Plantilla del magic link del panel. Copiala también en Supabase → Authentication → Email Templates → Magic Link. -->
+<div style="font-family: Arial, sans-serif; color: #0B3C49; max-width: 480px; margin: 0 auto; padding: 24px;">
+  <h2 style="margin: 0 0 12px;">Bocas by Locals · Panel</h2>
+  <p>Hacé clic para entrar al panel. El link sirve una sola vez y vence en 1 hora.</p>
+  <p style="margin: 24px 0;">
+    <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/admin"
+       style="background: #FF8A5B; color: #0B3C49; padding: 14px 24px; border-radius: 999px; text-decoration: none; font-weight: bold;">
+      Entrar al panel
+    </a>
+  </p>
+  <p style="font-size: 13px; color: #555;">Si no pediste este acceso, ignorá este email.</p>
+</div>
