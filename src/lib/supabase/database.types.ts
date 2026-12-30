@@ -559,6 +559,143 @@ export type Database = {
         }
         Relationships: []
       }
+      restaurant_events: {
+        Row: {
+          actor: string
+          created_at: string
+          id: string
+          payload: NonNullable<Json>
+          reservation_id: string | null
+          restaurant_id: string
+          type: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor?: string
+          created_at?: string
+          id?: string
+          payload?: NonNullable<Json>
+          reservation_id?: string | null
+          restaurant_id: string
+          type: string
+        }
+        Update: {
+          actor?: string
+          created_at?: string
+          id?: string
+          payload?: NonNullable<Json>
+          reservation_id?: string | null
+          restaurant_id?: string
+          type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "restaurant_events_restaurant_id_fkey"
+            columns: ["restaurant_id"]
+            isOneToOne: false
+            referencedRelation: "restaurants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "restaurant_events_reservation_id_fkey"
+            columns: ["reservation_id"]
+            isOneToOne: false
+            referencedRelation: "table_reservations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      restaurants: {
+        Row: {
+          address: string
+          blackout_dates: string[]
+          contact_name: string
+          cover_image_url: string | null
+          created_at: string
+          cuisine: string
+          description_en: string
+          description_es: string
+          email: string
+          hours: NonNullable<Json>
+          id: string
+          instagram: string | null
+          internal_notes: string | null
+          map_url: string | null
+          max_party: number
+          min_notice_hours: number
+          name: string
+          published_at: string | null
+          seats_per_slot: number
+          slot_minutes: number
+          slug: string
+          sort_order: number
+          status: string
+          terms_accepted_at: string | null
+          updated_at: string
+          whatsapp: string
+          zone: string
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string
+          blackout_dates?: string[]
+          contact_name: string
+          cover_image_url?: string | null
+          created_at?: string
+          cuisine?: string
+          description_en?: string
+          description_es?: string
+          email: string
+          hours?: NonNullable<Json>
+          id?: string
+          instagram?: string | null
+          internal_notes?: string | null
+          map_url?: string | null
+          max_party?: number
+          min_notice_hours?: number
+          name: string
+          published_at?: string | null
+          seats_per_slot: number
+          slot_minutes?: number
+          slug: string
+          sort_order?: number
+          status?: string
+          terms_accepted_at?: string | null
+          updated_at?: string
+          whatsapp: string
+          zone?: string
+        }
+        Update: {
+          address?: string
+          blackout_dates?: string[]
+          contact_name?: string
+          cover_image_url?: string | null
+          created_at?: string
+          cuisine?: string
+          description_en?: string
+          description_es?: string
+          email?: string
+          hours?: NonNullable<Json>
+          id?: string
+          instagram?: string | null
+          internal_notes?: string | null
+          map_url?: string | null
+          max_party?: number
+          min_notice_hours?: number
+          name?: string
+          published_at?: string | null
+          seats_per_slot?: number
+          slot_minutes?: number
+          slug?: string
+          sort_order?: number
+          status?: string
+          terms_accepted_at?: string | null
+          updated_at?: string
+          whatsapp?: string
+          zone?: string
+        }
+        Relationships: []
+      }
       site_settings: {
         Row: {
           data: NonNullable<Json>
@@ -602,6 +739,84 @@ export type Database = {
           type?: string
         }
         Relationships: []
+      }
+      table_reservations: {
+        Row: {
+          cancelled_at: string | null
+          code: string
+          confirmed_at: string | null
+          created_at: string
+          customer_email: string
+          customer_locale: string
+          customer_name: string
+          customer_whatsapp: string
+          date: string
+          declined_at: string | null
+          id: string
+          notes: string | null
+          overdue_alert_sent_at: string | null
+          people: number
+          reminder_sent_at: string | null
+          restaurant_id: string
+          source_ref: string | null
+          status: string
+          time: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          cancelled_at?: string | null
+          code: string
+          confirmed_at?: string | null
+          created_at?: string
+          customer_email: string
+          customer_locale?: string
+          customer_name: string
+          customer_whatsapp: string
+          date: string
+          declined_at?: string | null
+          id?: string
+          notes?: string | null
+          overdue_alert_sent_at?: string | null
+          people: number
+          reminder_sent_at?: string | null
+          restaurant_id: string
+          source_ref?: string | null
+          status?: string
+          time: string
+          updated_at?: string
+        }
+        Update: {
+          cancelled_at?: string | null
+          code?: string
+          confirmed_at?: string | null
+          created_at?: string
+          customer_email?: string
+          customer_locale?: string
+          customer_name?: string
+          customer_whatsapp?: string
+          date?: string
+          declined_at?: string | null
+          id?: string
+          notes?: string | null
+          overdue_alert_sent_at?: string | null
+          people?: number
+          reminder_sent_at?: string | null
+          restaurant_id?: string
+          source_ref?: string | null
+          status?: string
+          time?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "table_reservations_restaurant_id_fkey"
+            columns: ["restaurant_id"]
+            isOneToOne: false
+            referencedRelation: "restaurants"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       used_provider_tokens: {
         Row: {
@@ -701,6 +916,56 @@ export type Database = {
       generate_booking_code: {
         Args: Record<PropertyKey, never>
         Returns: string
+      }
+      create_table_reservation: {
+        Args: {
+          p_customer_email: string
+          p_customer_locale: string
+          p_customer_name: string
+          p_customer_whatsapp: string
+          p_date: string
+          p_notes?: string
+          p_people: number
+          p_restaurant_id: string
+          p_source_ref?: string
+          p_time: string
+        }
+        Returns: {
+          cancelled_at: string | null
+          code: string
+          confirmed_at: string | null
+          created_at: string
+          customer_email: string
+          customer_locale: string
+          customer_name: string
+          customer_whatsapp: string
+          date: string
+          declined_at: string | null
+          id: string
+          notes: string | null
+          overdue_alert_sent_at: string | null
+          people: number
+          reminder_sent_at: string | null
+          restaurant_id: string
+          source_ref: string | null
+          status: string
+          time: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "table_reservations"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      get_reserved_covers: {
+        Args: { p_from: string; p_restaurant_id: string; p_to: string }
+        Returns: {
+          date: string
+          people: number
+          start_time: string
+        }[]
       }
       get_booked_seats: {
         Args: { p_experience_id: string; p_from: string; p_to: string }

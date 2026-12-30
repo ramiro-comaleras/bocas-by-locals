@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, ChevronLeft, ChevronRight, Clock, Minus, Plus, ShieldCheck, X } from "lucide-react";
+import { CalendarDays, Clock, Minus, Plus, ShieldCheck, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Dialog } from "radix-ui";
 import { useEffect, useMemo, useState } from "react";
@@ -8,7 +8,8 @@ import { buttonClasses } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { AvailableDay } from "@/lib/availability";
 import { calculateTotal, formatMoney, type PricingMode } from "@/lib/pricing";
-import { capitalizeFirst, formatLongDate, formatTime } from "@/lib/time";
+import { formatTime } from "@/lib/time";
+import { MonthCalendar } from "./month-calendar";
 
 type Props = {
   slug: string;
@@ -22,25 +23,6 @@ type Props = {
 
 type LoadState = { status: "loading" } | { status: "error" } | { status: "ready"; days: AvailableDay[] };
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
-function monthMatrix(month: string, weekStartsOn: 0 | 1) {
-  const [y, m] = month.split("-").map(Number);
-  const first = new Date(Date.UTC(y, m - 1, 1));
-  const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
-  const offset = (first.getUTCDay() - weekStartsOn + 7) % 7;
-  const cells: (string | null)[] = Array.from({ length: offset }, () => null);
-  for (let d = 1; d <= daysInMonth; d++) cells.push(`${month}-${pad(d)}`);
-  while (cells.length % 7 !== 0) cells.push(null);
-  return cells;
-}
-
-function shiftMonth(month: string, delta: number) {
-  const [y, m] = month.split("-").map(Number);
-  const date = new Date(Date.UTC(y, m - 1 + delta, 1));
-  return `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}`;
-}
-
 export function BookingWidget(props: Props) {
   const t = useTranslations("widget");
   const tCommon = useTranslations("common");
@@ -48,7 +30,6 @@ export function BookingWidget(props: Props) {
   const [date, setDate] = useState<string | null>(null);
   const [time, setTime] = useState<string | null>(null);
   const [peopleInput, setPeople] = useState(props.minPeople);
-  const [month, setMonth] = useState<string | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
 
   const [reloadKey, setReloadKey] = useState(0);
@@ -63,7 +44,6 @@ export function BookingWidget(props: Props) {
       .then((data) => {
         if (cancelled) return;
         setState({ status: "ready", days: data.days });
-        setMonth((current) => current ?? data.days[0]?.date.slice(0, 7) ?? null);
       })
       .catch(() => {
         if (!cancelled) setState({ status: "error" });
@@ -80,6 +60,7 @@ export function BookingWidget(props: Props) {
 
   const days = useMemo(() => (state.status === "ready" ? state.days : []), [state]);
   const byDate = useMemo(() => new Map(days.map((d) => [d.date, d])), [days]);
+  const availableDates = useMemo(() => days.map((d) => d.date), [days]);
   const selectedDay = date ? byDate.get(date) : undefined;
   const selectedSlot = selectedDay?.slots.find((s) => s.time === time);
   const maxForSlot = selectedSlot ? selectedSlot.maxBookable : props.maxPeople;
@@ -89,19 +70,6 @@ export function BookingWidget(props: Props) {
 
   const { totalCents } = calculateTotal({ pricingMode: props.pricingMode, priceCents: props.priceCents, people });
   const ready = !!(date && time && selectedSlot);
-  const firstMonth = days[0]?.date.slice(0, 7);
-  const lastMonth = days.at(-1)?.date.slice(0, 7);
-  const weekStartsOn = props.locale === "es" ? 1 : 0;
-  const weekdayNames = useMemo(() => {
-    const formatter = new Intl.DateTimeFormat(props.locale === "es" ? "es-PA" : "en-US", { weekday: "narrow", timeZone: "UTC" });
-    // 2026-11-01 fue domingo
-    return Array.from({ length: 7 }, (_, i) => formatter.format(new Date(Date.UTC(2026, 10, 1 + ((i + weekStartsOn) % 7)))));
-  }, [props.locale, weekStartsOn]);
-  const monthLabel = month
-    ? capitalizeFirst(new Intl.DateTimeFormat(props.locale === "es" ? "es-PA" : "en-US", { month: "long", year: "numeric", timeZone: "UTC" }).format(
-        new Date(`${month}-15T12:00:00Z`),
-      ))
-    : "";
 
   const priceLabel = (
     <p className="leading-tight">
@@ -133,70 +101,16 @@ export function BookingWidget(props: Props) {
               <CalendarDays aria-hidden="true" className="h-4 w-4 text-palmera" />
               {t("selectDate")}
             </legend>
-            <div className="rounded-2xl border border-mar/10 p-3">
-              <div className="flex items-center justify-between">
-                <button
-                  type="button"
-                  onClick={() => month && setMonth(shiftMonth(month, -1))}
-                  disabled={!month || !firstMonth || month <= firstMonth}
-                  className="tap inline-flex items-center justify-center rounded-full hover:bg-arena-50 disabled:opacity-30"
-                  aria-label={t("prevMonth")}
-                >
-                  <ChevronLeft aria-hidden="true" className="h-5 w-5" />
-                </button>
-                <p className="font-semibold" aria-live="polite">
-                  {monthLabel}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => month && setMonth(shiftMonth(month, 1))}
-                  disabled={!month || !lastMonth || month >= lastMonth}
-                  className="tap inline-flex items-center justify-center rounded-full hover:bg-arena-50 disabled:opacity-30"
-                  aria-label={t("nextMonth")}
-                >
-                  <ChevronRight aria-hidden="true" className="h-5 w-5" />
-                </button>
-              </div>
-              <div className="mt-2 grid grid-cols-7 text-center text-xs font-semibold text-mar/75" aria-hidden="true">
-                {weekdayNames.map((name, i) => (
-                  <span key={i} className="py-1">
-                    {name}
-                  </span>
-                ))}
-              </div>
-              <div className="grid grid-cols-7 gap-1">
-                {month
-                  ? monthMatrix(month, weekStartsOn).map((cell, i) => {
-                      if (!cell) return <span key={`e${i}`} />;
-                      const available = byDate.has(cell);
-                      const selected = cell === date;
-                      return (
-                        <button
-                          key={cell}
-                          type="button"
-                          disabled={!available}
-                          aria-pressed={selected}
-                          aria-label={`${formatLongDate(cell, props.locale)}${available ? `, ${t("available")}` : ""}`}
-                          onClick={() => {
-                            setDate(cell);
-                            const day = byDate.get(cell);
-                            setTime(day && day.slots.length === 1 ? day.slots[0].time : null);
-                          }}
-                          className={`aspect-square min-h-[40px] rounded-xl text-sm font-semibold transition-colors ${
-                            selected
-                              ? "bg-mar text-white"
-                              : available
-                                ? "bg-laguna/60 text-mar hover:bg-turquesa"
-                                : "text-mar/40"
-                          }`}
-                        >
-                          {Number(cell.slice(8))}
-                        </button>
-                      );
-                    })
-                  : null}
-              </div>
-            </div>
+            <MonthCalendar
+              locale={props.locale}
+              availableDates={availableDates}
+              selected={date}
+              onSelect={(cell) => {
+                setDate(cell);
+                const day = byDate.get(cell);
+                setTime(day && day.slots.length === 1 ? day.slots[0].time : null);
+              }}
+            />
             <p className="mt-2 text-xs text-mar/70">{t("minNotice", { hours: props.minNoticeHours })}</p>
           </fieldset>
 

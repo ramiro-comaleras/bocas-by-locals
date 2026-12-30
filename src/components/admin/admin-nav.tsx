@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarCheck, FolderTree, Home, LayoutTemplate, LogOut, Map, Menu, Users, Wallet, X } from "lucide-react";
+import { Armchair, CalendarCheck, FolderTree, Home, LayoutTemplate, LogOut, Map, Menu, Users, UtensilsCrossed, Wallet, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -8,7 +8,9 @@ import { Logo } from "@/components/site/logo";
 
 const ITEMS = [
   { href: "/admin", label: "Inicio", icon: Home, exact: true },
-  { href: "/admin/reservas", label: "Reservas", icon: CalendarCheck },
+  { href: "/admin/restaurantes", label: "Restaurantes", icon: UtensilsCrossed },
+  { href: "/admin/mesas", label: "Mesas", icon: Armchair },
+  { href: "/admin/reservas", label: "Reservas de tours", icon: CalendarCheck },
   { href: "/admin/experiencias", label: "Experiencias", icon: Map },
   { href: "/admin/proveedores", label: "Proveedores", icon: Users },
   { href: "/admin/categorias", label: "Categorías", icon: FolderTree },

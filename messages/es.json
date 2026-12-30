@@ -1,8 +1,8 @@
 {
   "meta": {
     "siteName": "Bocas by Locals",
-    "defaultTitle": "Bocas by Locals · Tours y experiencias en Bocas del Toro, Panamá",
-    "defaultDescription": "Tours y experiencias en Bocas del Toro elegidos a mano por gente que vive acá. Pagás seguro con Stripe y un local confirma en menos de 2 horas.",
+    "defaultTitle": "Bocas by Locals · Reservá mesa en restaurantes de Bocas del Toro",
+    "defaultDescription": "Reservá mesa en restaurantes de Bocas del Toro, Panamá. Elegís día y hora, el restaurante confirma y no pagás nada por reservar.",
     "experiencesTitle": "Tours y experiencias en Bocas del Toro",
     "experiencesDescription": "Islas, snorkel, surf, naturaleza, bioluminiscencia, cacao y más, elegidos a mano por locales. Reservá en línea y un local confirma en menos de 2 horas.",
     "aboutTitle": "Quiénes somos",
@@ -10,7 +10,11 @@
     "contactTitle": "Contacto",
     "termsTitle": "Términos y condiciones",
     "privacyTitle": "Política de privacidad",
-    "cancellationTitle": "Política de cancelación"
+    "cancellationTitle": "Política de cancelación",
+    "restaurantsTitle": "Restaurantes en Bocas del Toro",
+    "restaurantsDescription": "Elegí un restaurante en Bocas del Toro y pedí tu mesa en línea. El restaurante te confirma por email.",
+    "joinTitle": "Inscribí tu restaurante gratis",
+    "joinDescription": "Sumá tu restaurante a Bocas by Locals y recibí reservas de viajeros. La inscripción es gratis."
   },
   "nav": {
     "skip": "Saltar al contenido",
@@ -23,10 +27,12 @@
     "home": "Inicio de Bocas by Locals",
     "language": "Idioma",
     "switchTo": "View in English",
-    "bookNow": "Reservar una experiencia"
+    "bookNow": "Reservar mesa",
+    "restaurants": "Restaurantes",
+    "join": "Inscribí tu restaurante"
   },
   "footer": {
-    "tagline": "Tours y experiencias en Bocas del Toro, curados por gente que vive acá.",
+    "tagline": "Restaurantes y experiencias en Bocas del Toro, por gente que vive acá.",
     "explore": "Explorar",
     "company": "Bocas by Locals",
     "legal": "Legal",
@@ -43,7 +49,8 @@
     "default": "¡Hola Bocas by Locals! Tengo una consulta.",
     "experience": "¡Hola Bocas by Locals! Tengo una consulta sobre \"{title}\".",
     "booking": "¡Hola Bocas by Locals! Necesito ayuda con mi reserva.",
-    "bookingCode": "¡Hola Bocas by Locals! Tengo una consulta sobre mi reserva {code}."
+    "bookingCode": "¡Hola Bocas by Locals! Tengo una consulta sobre mi reserva {code}.",
+    "restaurant": "¡Hola Bocas by Locals! Tengo una consulta sobre el restaurante \"{title}\"."
   },
   "common": {
     "from": "Desde",
@@ -61,36 +68,42 @@
     "title": "Esta página se fue mar adentro",
     "body": "No encontramos lo que buscabas. Puede que se haya movido o que nunca haya existido.",
     "cta": "Volver al inicio",
-    "secondary": "Ver experiencias"
+    "secondary": "Ver restaurantes"
   },
   "home": {
-    "categoriesTitle": "Explorá por categoría",
-    "featuredTitle": "Experiencias destacadas",
-    "featuredSubtitle": "Algunas de nuestras favoritas, elegidas por gente que vive acá.",
+    "featuredTitle": "También hay experiencias",
+    "featuredSubtitle": "Para antes o después de comer: tours y salidas con gente de acá.",
     "featuredEmpty": "Estamos sumando experiencias. Volvé pronto.",
-    "howTitle": "Cómo funciona",
+    "howTitle": "Cómo reservar mesa",
     "howStep1Title": "Elegís",
-    "howStep1Body": "Elegís la experiencia, la fecha y cuántas personas van.",
-    "howStep2Title": "Pagás seguro con Stripe",
-    "howStep2Body": "Pagás en línea en dólares. Los datos de tu tarjeta van directo a Stripe.",
-    "howStep3Title": "Un local confirma en menos de 2 horas",
-    "howStep3Body": "El proveedor confirma tu lugar y te mandamos todos los detalles por email.",
+    "howStep1Body": "Elegís el restaurante, el día, la hora y cuántos van.",
+    "howStep2Title": "Pedís la mesa",
+    "howStep2Body": "Dejás tu nombre y tu contacto. No pagás nada por reservar.",
+    "howStep3Title": "El restaurante confirma",
+    "howStep3Body": "Te avisamos por email apenas responde. Si no tiene lugar, también te lo decimos.",
     "whyTitle": "Por qué Bocas by Locals",
     "why1Title": "Curado por gente que vive acá",
-    "why1Body": "Elegimos a mano a cada proveedor. Son pocos y los conocemos.",
-    "why2Title": "Fotos y videos propios",
-    "why2Body": "Lo que ves es nuestro, con tomas de dron incluidas. Nada de fotos de banco.",
+    "why1Body": "Revisamos cada restaurante antes de publicarlo.",
+    "why2Title": "Reservar mesa no cuesta nada",
+    "why2Body": "No te pedimos tarjeta. Pagás en el restaurante, lo que comas.",
     "why3Title": "Atención por WhatsApp",
     "why3Body": "¿Dudas antes o después de reservar? Escribinos y te responde una persona de verdad.",
     "aboutCta": "Conocenos",
     "faqTitle": "Dudas antes de reservar",
     "faqCta": "Ver todas las preguntas",
-    "finalTitle": "Bocas te está esperando",
-    "finalBody": "Reservá en línea en minutos. Un local confirma en menos de 2 horas.",
-    "finalCta": "Explorar experiencias",
+    "finalTitle": "Esta noche, mesa en Bocas",
+    "finalBody": "Pedila en un minuto. El restaurante te confirma por email.",
+    "finalCta": "Ver restaurantes",
     "reviewsTitle": "Lo que dicen los viajeros",
     "videoPlay": "Reproducir video",
-    "videoPause": "Pausar video"
+    "videoPause": "Pausar video",
+    "restaurantsTitle": "¿Dónde comemos hoy?",
+    "restaurantsSubtitle": "Elegí el lugar, el día y la hora. El restaurante te confirma la mesa.",
+    "restaurantsAll": "Ver todos los restaurantes",
+    "restaurantsEmpty": "Estamos sumando los primeros restaurantes. Volvé pronto.",
+    "joinTitle": "¿Tenés un restaurante en Bocas?",
+    "joinBody": "Inscribilo gratis y recibí pedidos de mesa de viajeros en tu email. Vos decidís cuáles confirmar.",
+    "joinCta": "Inscribir mi restaurante"
   },
   "experiences": {
     "title": "Experiencias en Bocas del Toro",
@@ -286,5 +299,195 @@
     "unavailableTitle": "Lo sentimos, esta reserva no pudo confirmarse",
     "unavailableBody": "El proveedor no pudo confirmar tu reserva. Te devolvimos {amount} a tu tarjeta. Puede tardar algunos días hábiles en verse en tu resumen.",
     "unavailableAlt": "Si querés otra opción para tu viaje, escribinos y te ayudamos a encontrarla."
+  },
+  "restaurants": {
+    "title": "Restaurantes en Bocas del Toro",
+    "intro": "Elegí dónde comer y pedí tu mesa. Reservar no cuesta nada.",
+    "empty": "Estamos sumando los primeros restaurantes. Volvé pronto.",
+    "ownerTitle": "¿Tenés un restaurante?",
+    "ownerBody": "La inscripción es gratis.",
+    "ownerCta": "Inscribilo",
+    "book": "Reservar mesa",
+    "hours": "Horarios para reservar",
+    "where": "Dónde queda",
+    "openMap": "Abrir en Maps",
+    "about": "Sobre el lugar",
+    "breadcrumb": "Restaurantes",
+    "allDays": "Todos los días",
+    "range": "{from} a {to}",
+    "groups": "Tamaño del grupo",
+    "maxParty": "Hasta {count} personas por reserva"
+  },
+  "table": {
+    "title": "Reservá tu mesa",
+    "free": "Reservar no cuesta nada",
+    "people": "¿Cuántos van?",
+    "date": "¿Qué día?",
+    "time": "¿A qué hora?",
+    "yourDetails": "Tus datos",
+    "notes": "¿Algo que el restaurante deba saber? (opcional)",
+    "notesHint": "Alergias, silla para bebé, un cumpleaños.",
+    "submit": "Pedir la mesa",
+    "submitting": "Enviando el pedido…",
+    "note": "Todavía no es una reserva confirmada: el restaurante te responde por email.",
+    "loading": "Buscando mesas libres…",
+    "loadError": "No pudimos cargar los horarios. Probá de nuevo.",
+    "noTables": "No hay mesas para {count, plural, one {# persona} other {# personas}} en los próximos 60 días. Probá con menos personas.",
+    "pickDay": "Elegí un día para ver los horarios.",
+    "acceptTerms": "Acepto los <terms>términos y condiciones</terms> y que mis datos se compartan con el restaurante.",
+    "errors": {
+      "NO_CAPACITY": "Esa mesa se acaba de ocupar. Elegí otro horario.",
+      "MIN_NOTICE": "Ese horario es muy pronto para reservar en línea. Elegí uno más tarde.",
+      "NO_SCHEDULE": "Ese horario ya no está disponible. Elegí otro.",
+      "TOO_FAR": "Podés reservar con hasta 60 días de anticipación.",
+      "INVALID_PEOPLE": "Este restaurante no toma reservas en línea para tantas personas.",
+      "DUPLICATE": "Ya tenés un pedido en este restaurante para ese horario. Revisá tu email.",
+      "RESTAURANT_NOT_AVAILABLE": "Este restaurante no toma reservas en este momento.",
+      "RATE_LIMITED": "Demasiados intentos. Esperá unos minutos y probá de nuevo.",
+      "UNAVAILABLE": "Las reservas en línea no están disponibles en este momento. Probá más tarde.",
+      "generic": "Algo salió mal. Probá de nuevo.",
+      "selection": "Elegí día y hora para seguir."
+    }
+  },
+  "reservation": {
+    "metaTitle": "Tu reserva",
+    "code": "Código",
+    "when": "Cuándo",
+    "people": "Personas",
+    "name": "A nombre de",
+    "cancel": "Cancelar la reserva",
+    "cancelTitle": "¿Cancelamos la reserva?",
+    "cancelBody": "Le avisamos al restaurante y la mesa queda libre.",
+    "cancelConfirm": "Sí, cancelar",
+    "keep": "No, la mantengo",
+    "browse": "Ver otros restaurantes",
+    "invalidTitle": "Este link no sirve",
+    "invalidBody": "Puede haber vencido. Buscá el último email de tu reserva.",
+    "status": {
+      "pending": {
+        "title": "Pedido enviado",
+        "body": "El restaurante todavía no confirmó tu mesa. Te escribimos a {email} apenas responda."
+      },
+      "confirmed": {
+        "title": "Mesa confirmada",
+        "body": "Te esperan. Si cambian los planes, cancelá desde acá así la mesa le queda a otro."
+      },
+      "declined": {
+        "title": "No había lugar",
+        "body": "El restaurante no pudo tomar tu reserva para ese horario. Probá con otro horario u otro restaurante."
+      },
+      "cancelled": {
+        "title": "Reserva cancelada",
+        "body": "Ya le avisamos al restaurante."
+      },
+      "expired": {
+        "title": "El restaurante no respondió",
+        "body": "La reserva no llegó a confirmarse."
+      },
+      "completed": {
+        "title": "Gracias por ir",
+        "body": "Esta reserva ya pasó."
+      },
+      "no_show": {
+        "title": "Reserva cerrada",
+        "body": "Esta reserva ya pasó."
+      }
+    }
+  },
+  "join": {
+    "title": "Sumá tu restaurante, gratis",
+    "intro": "Los viajeros te piden mesa desde la web y vos confirmás desde tu email. Inscribirse no cuesta nada.",
+    "step1": "Completás este formulario.",
+    "step2": "Revisamos los datos y coordinamos las fotos por WhatsApp.",
+    "step3": "Lo publicamos y empezás a recibir pedidos de mesa.",
+    "stepsTitle": "Cómo sigue",
+    "place": "El restaurante",
+    "name": "Nombre del restaurante",
+    "cuisine": "Tipo de cocina",
+    "cuisineHint": "Ejemplo: mariscos, caribeña, pizza.",
+    "zone": "Isla o zona",
+    "zoneHint": "Ejemplo: Isla Colón, Bastimentos.",
+    "address": "Dirección o cómo llegar",
+    "description": "Contá qué cocinan y cómo es el lugar",
+    "descriptionHint": "Dos o tres frases alcanzan. Aparece en tu página.",
+    "instagram": "Instagram (opcional)",
+    "bookings": "Las reservas",
+    "hours": "¿Cuándo tomás reservas?",
+    "hoursHint": "Poné la primera y la última hora en la que se puede reservar.",
+    "from": "Primera reserva",
+    "to": "Última reserva",
+    "addShift": "Agregar otro turno",
+    "removeShift": "Quitar turno",
+    "shift": "Turno {n}",
+    "seats": "Personas por horario",
+    "seatsHint": "Cuántas personas en total aceptás en un mismo horario por la web.",
+    "maxParty": "Máximo por reserva",
+    "maxPartyHint": "El grupo más grande que puede reservar en línea.",
+    "contact": "Tu contacto",
+    "contactHint": "No se publica. Lo usamos para las reservas y para hablar con vos.",
+    "contactName": "Tu nombre",
+    "email": "Email",
+    "emailHint": "Acá te llegan los pedidos de mesa.",
+    "acceptTerms": "Acepto los <terms>términos y condiciones</terms> y que Bocas by Locals publique los datos del restaurante.",
+    "submit": "Inscribir mi restaurante",
+    "submitting": "Enviando…",
+    "doneTitle": "¡Listo, ya recibimos tu inscripción!",
+    "doneBody": "Revisamos los datos y te escribimos por WhatsApp para coordinar las fotos. Tu restaurante todavía no está publicado.",
+    "doneCta": "Volver al inicio",
+    "formError": "Revisá los campos marcados.",
+    "errors": {
+      "required": "Este campo es obligatorio.",
+      "email": "Ingresá un email válido.",
+      "whatsapp": "Ingresá el WhatsApp con código de país, por ejemplo +507 6123 4567.",
+      "terms": "Tenés que aceptar para seguir.",
+      "instagram": "Revisá el usuario de Instagram.",
+      "description": "Contanos un poco más (al menos 20 caracteres).",
+      "number": "Ingresá un número válido.",
+      "party": "No puede ser mayor que las personas por horario.",
+      "days": "Elegí al menos un día en cada turno.",
+      "time": "Completá las horas.",
+      "range": "La última reserva tiene que ser después de la primera.",
+      "RATE_LIMITED": "Demasiados intentos. Esperá unos minutos y probá de nuevo.",
+      "UNAVAILABLE": "La inscripción no está disponible en este momento. Probá más tarde.",
+      "generic": "No pudimos guardar la inscripción. Probá de nuevo."
+    }
+  },
+  "tableEmails": {
+    "greeting": "Hola {name}:",
+    "restaurant": "Restaurante",
+    "date": "Fecha",
+    "time": "Hora",
+    "people": "Personas",
+    "address": "Dirección",
+    "code": "Código",
+    "manage": "Ver o cancelar mi reserva",
+    "openMap": "Abrir en Maps",
+    "browse": "Ver restaurantes",
+    "footer": "Bocas by Locals · Restaurantes y experiencias en Bocas del Toro, Panamá.",
+    "received": {
+      "subject": "Pedido de mesa enviado · {restaurant}",
+      "title": "Enviamos tu pedido",
+      "body": "Le pedimos a {restaurant} que te confirme la mesa. Todavía no está confirmada: te escribimos apenas responda."
+    },
+    "confirmed": {
+      "subject": "Mesa confirmada: {restaurant} · {date}, {time}",
+      "title": "Tu mesa está confirmada",
+      "body": "{restaurant} te espera el {date} a las {time}. Si cambian los planes, cancelá desde el botón así la mesa le queda a otro."
+    },
+    "declined": {
+      "subject": "{restaurant} no tiene lugar para tu reserva",
+      "title": "No había lugar",
+      "body": "{restaurant} no pudo tomar tu reserva para ese horario. Podés probar con otro horario u otro restaurante."
+    },
+    "cancelled": {
+      "subject": "Reserva cancelada · {restaurant}",
+      "title": "Tu reserva quedó cancelada",
+      "body": "Se canceló tu reserva en {restaurant}. No tenés que hacer nada más."
+    },
+    "reminder": {
+      "subject": "Mañana: {restaurant}, {time}",
+      "title": "Mañana tenés mesa",
+      "body": "Te recordamos tu reserva en {restaurant}. Si no podés ir, cancelá desde el botón así la mesa le queda a otro."
+    }
   }
 }

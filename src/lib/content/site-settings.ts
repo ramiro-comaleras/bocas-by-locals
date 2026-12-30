@@ -55,15 +55,15 @@ export type FaqItem = z.infer<typeof faqItemSchema>;
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   hero: {
-    title_en: "Bocas del Toro, the way locals live it",
-    title_es: "Bocas del Toro, como lo vivimos los locales",
+    title_en: "Your table in Bocas del Toro",
+    title_es: "Tu mesa en Bocas del Toro",
     subtitle_en:
-      "Tours and experiences hand-picked by people who live here. Pay securely with Stripe and a local confirms in under 2 hours.",
+      "Book a table at local restaurants. Pick the day and time, the restaurant confirms, and booking is free.",
     subtitle_es:
-      "Tours y experiencias elegidos a mano por gente que vive acá. Pagás seguro con Stripe y un local confirma en menos de 2 horas.",
-    cta_label_en: "Explore experiences",
-    cta_label_es: "Explorar experiencias",
-    cta_href: "/experiences",
+      "Reservá mesa en los restaurantes de acá. Elegís día y hora, el restaurante te confirma y reservar no cuesta nada.",
+    cta_label_en: "Book a table",
+    cta_label_es: "Reservar mesa",
+    cta_href: "/restaurants",
     media_type: "image",
     media_url: "/placeholders/hero.svg",
     video_poster_url: "",
@@ -85,16 +85,36 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   },
   faq: [
     {
-      q_en: "How does booking work?",
-      q_es: "¿Cómo funciona la reserva?",
+      q_en: "How do I book a table?",
+      q_es: "¿Cómo reservo una mesa?",
+      a_en:
+        "Choose a restaurant, how many of you are going, the day and the time. The restaurant gets your request and we email you as soon as they answer. Your table is booked only when they confirm.",
+      a_es:
+        "Elegís el restaurante, cuántos van, el día y la hora. Al restaurante le llega tu pedido y te avisamos por email apenas responde. La mesa queda reservada recién cuando el restaurante confirma.",
+    },
+    {
+      q_en: "Does booking a table cost anything?",
+      q_es: "¿Reservar mesa tiene costo?",
+      a_en: "No. We don't ask for a card to book a table. You pay at the restaurant.",
+      a_es: "No. Para reservar mesa no te pedimos tarjeta. Pagás en el restaurante.",
+    },
+    {
+      q_en: "How do I cancel a table?",
+      q_es: "¿Cómo cancelo una mesa?",
+      a_en: "Use the button in any of our emails about your booking. The restaurant is told right away.",
+      a_es: "Con el botón que viene en cualquiera de los emails de tu reserva. Al restaurante le avisamos en el momento.",
+    },
+    {
+      q_en: "How does booking an experience work?",
+      q_es: "¿Cómo funciona la reserva de una experiencia?",
       a_en:
         "Choose an experience, a date, a time and the number of people. You pay online with Stripe and the local provider confirms within 2 hours. We email you as soon as it is confirmed.",
       a_es:
         "Elegís la experiencia, la fecha, el horario y la cantidad de personas. Pagás en línea con Stripe y el proveedor local confirma en menos de 2 horas. Te avisamos por email apenas confirma.",
     },
     {
-      q_en: "Is my booking confirmed when I pay?",
-      q_es: "¿Mi reserva queda confirmada cuando pago?",
+      q_en: "Is my experience confirmed when I pay?",
+      q_es: "¿Mi experiencia queda confirmada cuando pago?",
       a_en:
         "Not yet. Your payment is received, and your spot is confirmed only when the provider says yes, usually in under 2 hours. You will get a second email with all the details.",
       a_es:

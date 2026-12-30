@@ -33,6 +33,8 @@ export async function Footer({ settings, whatsappNumber }: { settings: SiteSetti
         <nav aria-label={t("explore")}>
           <h2 className="font-display text-base font-extrabold tracking-normal text-white">{t("explore")}</h2>
           <ul className="mt-3 space-y-0.5 text-sm">
+            <li><Link className={linkClass} href="/restaurants">{nav("restaurants")}</Link></li>
+            <li><Link className={linkClass} href="/restaurants/join">{nav("join")}</Link></li>
             <li><Link className={linkClass} href="/experiences">{nav("experiences")}</Link></li>
             <li><Link className={linkClass} href="/about">{nav("about")}</Link></li>
             <li><Link className={linkClass} href="/faq">{nav("faq")}</Link></li>

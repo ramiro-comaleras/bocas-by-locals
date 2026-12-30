@@ -6,6 +6,7 @@ import { elapsedSince, shortDate, time } from "@/lib/admin/format";
 import { requireAdmin } from "@/lib/admin/auth";
 import { getDashboard, getLookups, type BookingRow } from "@/lib/admin/queries";
 import { formatMoney } from "@/lib/pricing";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export const metadata: Metadata = { title: "Inicio" };
 
@@ -33,6 +34,11 @@ function BookingList({ rows, experienceName }: { rows: BookingRow[]; experienceN
 export default async function AdminHome() {
   await requireAdmin();
   const [data, lookups] = await Promise.all([getDashboard(), getLookups()]);
+  const supabase = createAdminClient();
+  const [{ data: newRestaurants }, { data: pendingTables }] = await Promise.all([
+    supabase.from("restaurants").select("id, name, zone").eq("status", "pending").order("created_at"),
+    supabase.from("table_reservations").select("id, code, date, time, people, created_at, restaurants(name)").eq("status", "pending").order("created_at"),
+  ]);
   const todayRows = data.upcoming.filter((b) => b.date === data.today);
   const tomorrowRows = data.upcoming.filter((b) => b.date === data.tomorrow);
   const now = new Date();
@@ -41,8 +47,44 @@ export default async function AdminHome() {
     <>
       <PageTitle title="Inicio" description={`Hoy es ${shortDate(data.today)} (hora de Panamá).`} />
 
+      <div className="mb-6 grid gap-6 xl:grid-cols-2">
+        <Card title={`Restaurantes por revisar (${newRestaurants?.length ?? 0})`}>
+          {!newRestaurants?.length ? (
+            <EmptyState>No hay inscripciones nuevas.</EmptyState>
+          ) : (
+            <ul className="divide-y divide-mar/10">
+              {newRestaurants.map((r) => (
+                <li key={r.id}>
+                  <Link href={`/admin/restaurantes/${r.id}`} className="block rounded-lg py-3 hover:bg-arena-50">
+                    <span className="font-semibold">{r.name}</span> · {r.zone}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+        <Card title={`Mesas sin respuesta (${pendingTables?.length ?? 0})`}>
+          {!pendingTables?.length ? (
+            <EmptyState>Ninguna mesa espera respuesta.</EmptyState>
+          ) : (
+            <ul className="divide-y divide-mar/10">
+              {pendingTables.map((r) => (
+                <li key={r.id}>
+                  <Link href={`/admin/mesas/${r.id}`} className="block rounded-lg py-3 hover:bg-arena-50">
+                    <span className="font-semibold">{r.restaurants.name}</span> · {shortDate(r.date)} {time(r.time)}
+                    <span className="block text-sm text-mar/75">
+                      {r.people} {r.people === 1 ? "persona" : "personas"} · {r.code} · hace {elapsedSince(r.created_at, now).label}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+      </div>
+
       <Card
-        title={`Confirmaciones pendientes (${data.pending.length})`}
+        title={`Tours: confirmaciones pendientes (${data.pending.length})`}
         className="mb-6"
         actions={
           <Link href="/admin/reservas?status=paid_pending_confirmation" className="text-sm font-semibold text-palmera hover:underline">

@@ -29,7 +29,7 @@ export async function resizeImage(file: File, maxSize = 2000, quality = 0.85): P
 }
 
 /** Sube un archivo al bucket "media" con una URL firmada del servidor. Devuelve la URL pública. */
-export async function uploadMedia(file: File, folder: "experiences" | "hero" | "site"): Promise<string> {
+export async function uploadMedia(file: File, folder: "experiences" | "restaurants" | "hero" | "site"): Promise<string> {
   const blob = await resizeImage(file);
   const contentType = blob.type || file.type;
   const ticket = await requestUpload({ contentType, folder, size: blob.size });

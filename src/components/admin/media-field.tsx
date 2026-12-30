@@ -19,7 +19,7 @@ export function MediaField({
   value: string;
   onChange: (url: string) => void;
   kind: "image" | "video";
-  folder: "experiences" | "hero" | "site";
+  folder: "experiences" | "restaurants" | "hero" | "site";
   hint?: string;
   error?: string;
 }) {

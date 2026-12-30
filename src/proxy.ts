@@ -53,6 +53,6 @@ export default async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Todo menos API, archivos estáticos, la página del proveedor (/p) y el callback de auth.
-  matcher: ["/((?!api|_next|_vercel|p/|auth/|.*\\..*).*)"],
+  // Todo menos API, archivos estáticos, la respuesta del proveedor (/p) y del restaurante (/r) y el callback de auth.
+  matcher: ["/((?!api|_next|_vercel|p/|r/|auth/|.*\\..*).*)"],
 };

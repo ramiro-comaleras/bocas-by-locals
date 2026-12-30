@@ -41,6 +41,19 @@ const EVENT_LABELS: Record<string, string> = {
   internal_note: "Nota interna actualizada",
   payout_marked_paid: "Incluida en una liquidación pagada",
   admin_resend: "Reenvío manual",
+  "table:signup": "Se inscribió desde el sitio",
+  "table:edited": "Ficha editada",
+  "table:published": "Publicado",
+  "table:paused": "Pausado",
+  "table:rejected": "Rechazado",
+  "table:created": "Mesa pedida",
+  "table:confirmed": "Mesa confirmada",
+  "table:declined": "Sin lugar",
+  "table:cancelled": "Cancelada",
+  "table:completed": "Realizada",
+  "table:no_show": "No vino",
+  "table:expired": "Pasó la fecha sin respuesta",
+  "table:overdue_alert": "Alerta: el restaurante no respondió en 2 h",
 };
 
 const EMAIL_KINDS: Record<string, string> = {
@@ -53,10 +66,23 @@ const EMAIL_KINDS: Record<string, string> = {
   admin_declined: "admins · proveedor rechazó",
   admin_overdue: "admins · sin respuesta 2 h",
   admin_late_payment: "admins · pago tardío",
+  table_guest_received: "viajero · pedido enviado",
+  table_guest_confirmed: "viajero · mesa confirmada",
+  table_guest_declined: "viajero · sin lugar",
+  table_guest_cancelled: "viajero · cancelada",
+  table_guest_reminder: "viajero · recordatorio",
+  table_restaurant_new: "restaurante · pedido de mesa",
+  table_restaurant_cancelled: "restaurante · cancelada",
+  restaurant_signup: "restaurante · inscripción recibida",
+  restaurant_published: "restaurante · publicado",
+  admin_restaurant_signup: "admins · restaurante nuevo",
+  admin_table_new: "admins · pedido de mesa",
+  admin_table_declined: "admins · sin lugar",
+  admin_table_overdue: "admins · sin respuesta 2 h",
 };
 
 export function eventLabel(type: string, payload: unknown): string {
-  const base = EVENT_LABELS[type] ?? type;
+  const base = EVENT_LABELS[type] ?? EVENT_LABELS[type.replace(/^table:/, "")] ?? type;
   const kind = (payload as { kind?: string } | null)?.kind;
   return kind && EMAIL_KINDS[kind] ? `${base}: ${EMAIL_KINDS[kind]}` : base;
 }
@@ -64,6 +90,7 @@ export function eventLabel(type: string, payload: unknown): string {
 export function actorLabel(actor: string): string {
   if (actor === "customer") return "Viajero";
   if (actor === "stripe") return "Stripe";
+  if (actor === "restaurant") return "Restaurante";
   if (actor === "cron") return "Tarea programada";
   if (actor === "system") return "Sistema";
   if (actor.startsWith("admin:")) return `Admin (${actor.slice(6)})`;

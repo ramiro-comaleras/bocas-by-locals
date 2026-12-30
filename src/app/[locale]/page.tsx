@@ -1,7 +1,8 @@
-import { ArrowRight, Camera, CreditCard, Hand, MapPinned, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowRight, Hand, MapPinned, MessageCircle, Send, ShieldCheck, Wallet } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { IslandIllustration } from "@/components/illustrations/island";
+import { RestaurantCard } from "@/components/restaurants/restaurant-card";
 import { ExperienceCard } from "@/components/site/experience-card";
 import { Hero } from "@/components/site/hero";
 import { Reviews } from "@/components/site/reviews";
@@ -11,6 +12,7 @@ import { Link } from "@/i18n/navigation";
 import { getCatalog, pickFeatured } from "@/lib/content/catalog";
 import { getSiteSettings } from "@/lib/content/queries";
 import { localizeHero } from "@/lib/content/site-settings";
+import { getPublishedRestaurants, localizeRestaurant } from "@/lib/restaurants/queries";
 import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
@@ -31,25 +33,27 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, tCommon, settings, catalog] = await Promise.all([
+  const [t, tCommon, tRestaurants, settings, catalog, restaurantRows] = await Promise.all([
     getTranslations({ locale, namespace: "home" }),
     getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "restaurants" }),
     getSiteSettings(),
     getCatalog(locale),
+    getPublishedRestaurants(),
   ]);
   const es = locale === "es";
   const featured = pickFeatured(catalog.experiences, settings.featured_experience_ids);
-  const usedCategories = new Set(catalog.experiences.map((e) => e.categoryId));
+  const restaurants = restaurantRows.map((row) => localizeRestaurant(row, locale));
   const faqPreview = settings.faq.slice(0, 4);
 
   const steps = [
     { icon: Hand, title: t("howStep1Title"), body: t("howStep1Body") },
-    { icon: CreditCard, title: t("howStep2Title"), body: t("howStep2Body") },
+    { icon: Send, title: t("howStep2Title"), body: t("howStep2Body") },
     { icon: ShieldCheck, title: t("howStep3Title"), body: t("howStep3Body") },
   ];
   const reasons = [
     { icon: MapPinned, title: t("why1Title"), body: t("why1Body") },
-    { icon: Camera, title: t("why2Title"), body: t("why2Body") },
+    { icon: Wallet, title: t("why2Title"), body: t("why2Body") },
     { icon: MessageCircle, title: t("why3Title"), body: t("why3Body") },
   ];
 
@@ -57,31 +61,70 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     <>
       <Hero hero={localizeHero(settings, locale)} playLabel={t("videoPlay")} pauseLabel={t("videoPause")} />
 
-      {catalog.categories.length > 0 ? (
-        <section aria-labelledby="categories-title" className="pt-6 pb-4">
-          <div className="container-page">
-            <h2 id="categories-title" className="text-2xl md:text-3xl">
-              {t("categoriesTitle")}
+      <section aria-labelledby="restaurants-title" className="py-14 md:py-20">
+        <div className="container-page">
+          <h2 id="restaurants-title" className="text-4xl md:text-6xl">
+            {t("restaurantsTitle")}
+          </h2>
+          <p className="mt-3 max-w-xl text-lg text-mar/80">{t("restaurantsSubtitle")}</p>
+          {restaurants.length > 0 ? (
+            <>
+              <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+                {restaurants.slice(0, 6).map((restaurant) => (
+                  <li key={restaurant.id}>
+                    <RestaurantCard restaurant={restaurant} cta={tRestaurants("book")} />
+                  </li>
+                ))}
+              </ul>
+              <Link href="/restaurants" className={buttonClasses("outline", "md", "mt-10")}>
+                {t("restaurantsAll")}
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            </>
+          ) : (
+            <p className="mt-8 rounded-card bg-arena-50 p-8 text-lg">{t("restaurantsEmpty")}</p>
+          )}
+        </div>
+      </section>
+
+      <section aria-labelledby="how-title" className="relative bg-arena">
+        <Wave className="text-white" flip />
+        <div className="container-page py-16 md:py-20">
+          <h2 id="how-title" className="text-3xl md:text-5xl">
+            {t("howTitle")}
+          </h2>
+          <ol className="mt-10 grid gap-6 md:grid-cols-3">
+            {steps.map((step, index) => (
+              <li key={step.title} className="relative rounded-card bg-white p-7 shadow-card">
+                <span
+                  aria-hidden="true"
+                  className="font-display text-6xl leading-none font-extrabold text-palmera"
+                >
+                  {index + 1}
+                </span>
+                <step.icon aria-hidden="true" className="absolute top-7 right-7 h-7 w-7 text-palmera" />
+                <h3 className="mt-4 text-xl md:text-2xl">{step.title}</h3>
+                <p className="mt-2 text-mar/80">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <Wave className="text-white" />
+      </section>
+
+      <section aria-labelledby="join-title" className="on-dark bg-palmera text-white">
+        <div className="container-page flex flex-col items-start gap-6 py-14 md:flex-row md:items-center md:justify-between md:py-20">
+          <div className="max-w-2xl">
+            <h2 id="join-title" className="text-3xl md:text-5xl">
+              {t("joinTitle")}
             </h2>
-            <ul className="mt-5 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:thin] md:flex-wrap md:overflow-visible">
-              {catalog.categories.map((category) => (
-                <li key={category.id} className="shrink-0">
-                  <Link
-                    href={{ pathname: "/experiences", query: { category: category.slug } }}
-                    className={`tap inline-flex items-center rounded-pill border px-5 text-sm font-semibold transition-colors ${
-                      usedCategories.has(category.id)
-                        ? "border-mar/15 bg-arena-50 text-mar hover:border-mar hover:bg-arena"
-                        : "border-mar/10 bg-white text-mar/75 hover:border-mar/40"
-                    }`}
-                  >
-                    {category.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <p className="mt-3 text-lg text-white/90">{t("joinBody")}</p>
           </div>
-        </section>
-      ) : null}
+          <Link href="/restaurants/join" className={buttonClasses("light", "lg", "shrink-0")}>
+            {t("joinCta")}
+          </Link>
+        </div>
+      </section>
 
       <section aria-labelledby="featured-title" className="py-14 md:py-20">
         <div className="container-page">
@@ -123,32 +166,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <section aria-labelledby="how-title" className="relative bg-arena">
-        <Wave className="text-white" flip />
-        <div className="container-page py-16 md:py-20">
-          <h2 id="how-title" className="text-3xl md:text-5xl">
-            {t("howTitle")}
-          </h2>
-          <ol className="mt-10 grid gap-6 md:grid-cols-3">
-            {steps.map((step, index) => (
-              <li key={step.title} className="relative rounded-card bg-white p-7 shadow-card">
-                <span
-                  aria-hidden="true"
-                  className="font-display text-6xl leading-none font-extrabold text-palmera"
-                >
-                  {index + 1}
-                </span>
-                <step.icon aria-hidden="true" className="absolute top-7 right-7 h-7 w-7 text-palmera" />
-                <h3 className="mt-4 text-xl md:text-2xl">{step.title}</h3>
-                <p className="mt-2 text-mar/80">{step.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <Wave className="text-white" />
-      </section>
-
-      <section aria-labelledby="why-title" className="py-16 md:py-24">
+      <section aria-labelledby="why-title" className="pb-16 md:pb-24">
         <div className="container-page">
           <h2 id="why-title" className="text-3xl md:text-5xl">
             {t("whyTitle")}
@@ -169,7 +187,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       <section className="pb-16 md:pb-24">
         <div className="container-page grid gap-6 lg:grid-cols-2">
-          <div className="on-dark flex flex-col rounded-card bg-palmera p-8 text-white md:p-10">
+          <div className="on-dark flex flex-col rounded-card bg-mar p-8 text-white md:p-10">
             <h2 className="text-3xl md:text-4xl">{es ? settings.about.title_es : settings.about.title_en}</h2>
             <p className="mt-4 text-lg leading-relaxed text-white/90">
               {es ? settings.about.teaser_es : settings.about.teaser_en}
@@ -218,7 +236,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               <h2 className="text-3xl md:text-5xl">{t("finalTitle")}</h2>
               <p className="mt-3 text-lg text-white/85">{t("finalBody")}</p>
             </div>
-            <Link href="/experiences" className={buttonClasses("primary", "lg", "relative")}>
+            <Link href="/restaurants" className={buttonClasses("primary", "lg", "relative")}>
               {t("finalCta")}
               <ArrowRight aria-hidden="true" className="h-5 w-5" />
             </Link>
