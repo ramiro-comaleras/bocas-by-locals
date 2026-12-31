@@ -338,4 +338,4 @@ Desde la misma pantalla se cambian días, horarios, personas por horario, tamañ
 
 **Personas por horario** es el total que el restaurante acepta en un mismo horario por la web. Los pedidos sin responder también ocupan lugar.
 
-**Para que funcione en producción** hacen falta la migración `20261230000001_restaurants.sql` en Supabase, `SUPABASE_SERVICE_ROLE_KEY` y Resend (secciones 9 y 10). Stripe no hace falta para las mesas. Antes de salir en vivo, pausá los restaurantes `[EJEMPLO]` si los cargaste.
+**Para que funcione en producción** hacen falta `SUPABASE_SERVICE_ROLE_KEY` y Resend en Vercel (secciones 9 y 10). Las tablas ya están creadas en Supabase. En el plan gratis, Supabase pausa los proyectos sin uso: si la web no muestra datos, revisá ahí primero. Stripe no hace falta para las mesas. Antes de salir en vivo, pausá los restaurantes `[EJEMPLO]` si los cargaste.

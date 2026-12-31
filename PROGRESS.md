@@ -3,7 +3,7 @@
 Para retomar: "Leé PROGRESS.md y PLAN.md y continuá desde donde quedaste".
 
 ## Estado actual
-- **Restaurantes primero (30-dic-2026)**: inscripción gratuita, revisión en el panel, pedido de mesa sin pago, confirmación por email, cancelación y tareas programadas. En la rama `claude/project-thread-ti6zu2`, PR en borrador. **Pendiente:** aplicar `20261230000001_restaurants.sql` en Supabase (con OK de Rama), cargar `SUPABASE_SERVICE_ROLE_KEY` y Resend en Vercel, restaurantes y fotos reales, y decidir si las experiencias se ocultan.
+- **Restaurantes primero (30-dic-2026)**: inscripción gratuita, revisión en el panel, pedido de mesa sin pago, confirmación por email, cancelación y tareas programadas. En la rama `claude/project-thread-ti6zu2`, PR en borrador. Migración `20261230000001_restaurants.sql` aplicada en Supabase el 31-dic-2026 (con OK de Rama), sin restaurantes cargados. **Pendiente:** cargar `SUPABASE_SERVICE_ROLE_KEY` y Resend en Vercel, restaurantes y fotos reales, y decidir si las experiencias se ocultan.
 - **Fase 0 terminada** (H1 a H7).
 - **Publicado en Vercel** (pedido explícito, plan Pro): proyecto `bocas-by-locals` del equipo "Ramiro's projects", producción en <https://bocas-by-locals.vercel.app>. Variables cargadas: Supabase URL y anon, `NEXT_PUBLIC_SITE_URL`, `PAYMENTS_MODE=stripe`, `ADMIN_EMAILS`, `BOOKING_TOKEN_SECRET` y `CRON_SECRET` (generados). **Faltan** `SUPABASE_SERVICE_ROLE_KEY` (sin ella no hay calendario, reservas ni panel), las claves de Stripe y las de Resend. La protección de Vercel (Vercel Authentication) está activa en todas las URLs `.vercel.app`: solo entra quien tiene sesión en el equipo de Vercel.
 - Repositorio: `github.com/ramiro-comaleras/bocas-by-locals` (privado, rama `main`).
