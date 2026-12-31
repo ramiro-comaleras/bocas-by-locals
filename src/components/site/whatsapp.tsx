@@ -9,7 +9,7 @@ import { usePathname } from "@/i18n/navigation";
  * Las páginas pueden "anunciar" un tema (experiencia o código de reserva) con <WhatsAppTopic />.
  */
 
-type Topic = { kind: "experience"; title: string } | { kind: "booking"; code?: string } | null;
+type Topic = { kind: "experience" | "restaurant"; title: string } | { kind: "booking"; code?: string } | null;
 
 let currentTopic: Topic = null;
 const listeners = new Set<() => void>();
@@ -54,10 +54,11 @@ export function WhatsAppFloatingButton({ number }: { number: string }) {
 
   let message = t("default");
   if (topic?.kind === "experience") message = t("experience", { title: topic.title });
+  else if (topic?.kind === "restaurant") message = t("restaurant", { title: topic.title });
   else if (topic?.kind === "booking") message = topic.code ? t("bookingCode", { code: topic.code }) : t("booking");
   else if (pathname.startsWith("/book") || pathname.startsWith("/checkout")) message = t("booking");
 
-  const hideOnMobile = pathname.startsWith("/experiences/") || pathname.startsWith("/book/");
+  const hideOnMobile = pathname.startsWith("/experiences/") || pathname.startsWith("/restaurants/") || pathname.startsWith("/book/");
 
   return (
     <a

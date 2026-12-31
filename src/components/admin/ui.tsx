@@ -47,6 +47,15 @@ const STATUS_STYLES: Record<string, string> = {
   archived: "bg-sand-soft text-terracota",
   paid: "bg-ok-soft text-ok-strong",
   pending: "bg-warn-soft text-terracota",
+  paused: "bg-neutral-soft text-neutral-strong",
+  rejected: "bg-error-soft text-error",
+  table_pending: "bg-warn-soft text-terracota",
+  table_confirmed: "bg-laguna text-mar",
+  table_completed: "bg-ok-soft text-ok-strong",
+  table_no_show: "bg-sand-soft text-terracota",
+  table_declined: "bg-error-soft text-error",
+  table_cancelled: "bg-neutral-soft text-neutral-strong",
+  table_expired: "bg-neutral-soft text-neutral-strong",
 };
 
 const OTHER_LABELS: Record<string, string> = {
@@ -57,8 +66,8 @@ const OTHER_LABELS: Record<string, string> = {
   pending: "Pendiente",
 };
 
-export function StatusBadge({ status }: { status: string }) {
-  const label = isBookingStatus(status) ? STATUS_LABEL_ES[status] : (OTHER_LABELS[status] ?? status);
+export function StatusBadge({ status, label: custom }: { status: string; label?: string }) {
+  const label = custom ?? (isBookingStatus(status) ? STATUS_LABEL_ES[status] : (OTHER_LABELS[status] ?? status));
   return (
     <span className={`inline-flex items-center rounded-pill px-2.5 py-1 text-xs font-bold whitespace-nowrap ${STATUS_STYLES[status] ?? "bg-neutral-soft"}`}>
       {label}

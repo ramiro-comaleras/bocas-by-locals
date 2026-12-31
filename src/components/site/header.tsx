@@ -10,6 +10,7 @@ import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
 
 const NAV = [
+  { href: "/restaurants", key: "restaurants" },
   { href: "/experiences", key: "experiences" },
   { href: "/about", key: "about" },
   { href: "/faq", key: "faq" },
@@ -46,7 +47,7 @@ export function Header() {
           <Logo tone={transparent ? "light" : "dark"} />
         </Link>
 
-        <nav aria-label="Main" className="hidden md:block">
+        <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {NAV.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -74,13 +75,13 @@ export function Header() {
         <div className="flex items-center gap-2">
           <LanguageSwitcher tone={transparent ? "light" : "dark"} />
           <span className="hidden lg:inline-flex">
-            <Link href="/experiences" className={buttonClasses("primary", "sm")}>
+            <Link href="/restaurants" className={buttonClasses("primary", "sm")}>
               {t("bookNow")}
             </Link>
           </span>
           <Dialog.Root open={open} onOpenChange={setOpen}>
             <Dialog.Trigger
-              className={`tap inline-flex items-center justify-center rounded-pill md:hidden ${
+              className={`tap inline-flex items-center justify-center rounded-pill lg:hidden ${
                 transparent ? "text-white hover:bg-white/15" : "text-mar hover:bg-arena-50"
               }`}
               aria-label={t("menu")}
@@ -113,10 +114,19 @@ export function Header() {
                         </Link>
                       </li>
                     ))}
+                    <li>
+                      <Link
+                        href="/restaurants/join"
+                        onClick={() => setOpen(false)}
+                        className="tap flex items-center rounded-2xl px-4 py-3 font-semibold text-palmera underline underline-offset-4 hover:bg-arena"
+                      >
+                        {t("join")}
+                      </Link>
+                    </li>
                   </ul>
                 </nav>
                 <Link
-                  href="/experiences"
+                  href="/restaurants"
                   onClick={() => setOpen(false)}
                   className={buttonClasses("primary", "lg", "mt-auto w-full")}
                 >

@@ -18,7 +18,7 @@ const ALLOWED = {
 
 export const uploadRequestSchema = z.object({
   contentType: z.enum(Object.keys(ALLOWED) as [keyof typeof ALLOWED, ...(keyof typeof ALLOWED)[]]),
-  folder: z.enum(["experiences", "hero", "site"]),
+  folder: z.enum(["experiences", "restaurants", "hero", "site"]),
   size: z.number().int().min(1).max(50 * 1024 * 1024, "El archivo supera 50 MB"),
 });
 

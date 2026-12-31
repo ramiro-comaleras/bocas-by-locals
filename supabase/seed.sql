@@ -107,3 +107,35 @@ set data = jsonb_set(
   '["e0000000-0000-4000-8000-000000000001","e0000000-0000-4000-8000-000000000002","e0000000-0000-4000-8000-000000000003"]'::jsonb
 )
 where id = 1 and not (data ? 'featured_experience_ids');
+
+-- Restaurantes de ejemplo (emails example.com: no llegan a nadie)
+insert into public.restaurants (
+  id, slug, status, name, cuisine, zone, address, description_en, description_es, cover_image_url, sort_order,
+  hours, seats_per_slot, max_party, min_notice_hours, contact_name, whatsapp, email, published_at
+) values
+(
+  'b0000000-0000-4000-8000-000000000001', 'ejemplo-restaurante-1', 'published', '[EJEMPLO] Restaurante uno',
+  '[EJEMPLO] Cocina', '[EJEMPLO] Zona', '[COMPLETAR] Dirección',
+  '[EJEMPLO] Sample text. The restaurant describes its food and its place here.',
+  '[EJEMPLO] Texto de prueba. Acá el restaurante cuenta qué cocina y cómo es el lugar.',
+  '/placeholders/restaurant-1.svg', 1, '[{"weekdays":[0,1,2,3,4,5,6],"from":"18:00","to":"21:30"}]', 12, 8, 3,
+  '[EJEMPLO] Contacto', '+50760000001', 'restaurante-1@example.com', now()
+),
+(
+  'b0000000-0000-4000-8000-000000000002', 'ejemplo-restaurante-2', 'published', '[EJEMPLO] Restaurante dos',
+  '[EJEMPLO] Cocina', '[EJEMPLO] Zona', '[COMPLETAR] Dirección',
+  '[EJEMPLO] Sample text. The restaurant describes its food and its place here.',
+  '[EJEMPLO] Texto de prueba. Acá el restaurante cuenta qué cocina y cómo es el lugar.',
+  '/placeholders/restaurant-2.svg', 2,
+  '[{"weekdays":[1,2,3,4,5,6],"from":"12:00","to":"14:30"},{"weekdays":[4,5,6],"from":"18:30","to":"21:00"}]', 10, 6, 3,
+  '[EJEMPLO] Contacto', '+50760000002', 'restaurante-2@example.com', now()
+),
+(
+  'b0000000-0000-4000-8000-000000000003', 'ejemplo-restaurante-3', 'published', '[EJEMPLO] Restaurante tres',
+  '[EJEMPLO] Cocina', '[EJEMPLO] Zona', '[COMPLETAR] Dirección',
+  '[EJEMPLO] Sample text. The restaurant describes its food and its place here.',
+  '[EJEMPLO] Texto de prueba. Acá el restaurante cuenta qué cocina y cómo es el lugar.',
+  '/placeholders/restaurant-3.svg', 3, '[{"weekdays":[0,2,3,4,5,6],"from":"08:00","to":"11:00"}]', 8, 6, 3,
+  '[EJEMPLO] Contacto', '+50760000003', 'restaurante-3@example.com', now()
+)
+on conflict (id) do nothing;

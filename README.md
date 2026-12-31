@@ -1,6 +1,6 @@
 # Bocas by Locals
 
-Web donde los viajeros reservan y pagan tours y experiencias en Bocas del Toro. El pago se hace con Stripe y el proveedor local confirma en menos de 2 horas. **Ninguna reserva se le confirma al viajero hasta que el proveedor dice que sí.**
+Web donde los viajeros reservan mesa en restaurantes de Bocas del Toro y, como segunda sección, tours y experiencias. La mesa no se paga en la web; los tours se pagan con Stripe. **Ninguna reserva se le confirma al viajero hasta que el restaurante o el proveedor dice que sí.**
 
 Esta guía está escrita para personas no técnicas. Si algo no sale como dice acá, anotá el paso y el mensaje que aparece y pasáselo a quien te ayude con la parte técnica.
 
@@ -22,6 +22,7 @@ Esta guía está escrita para personas no técnicas. Si algo no sale como dice a
 12. [WhatsApp automático (opcional)](#12-whatsapp-automático-opcional)
 13. [Lista de verificación antes de salir en vivo](#13-lista-de-verificación-antes-de-salir-en-vivo)
 14. [Para la parte técnica](#14-para-la-parte-técnica)
+15. [Restaurantes y mesas](#15-restaurantes-y-mesas)
 
 ---
 
@@ -315,3 +316,26 @@ npm run check             # typecheck + lint + unitarios + build
 ```
 
 **Base local para tests:** con Docker, la Supabase CLI (`supabase start` y `supabase db reset`) levanta todo con `supabase/config.toml`, las migraciones y la semilla. Sin Docker, en Linux con PostgreSQL 16, `npm run stack:start` levanta un Postgres y un emulador chico de la API de Supabase (`scripts/dev-stack`, solo para pruebas) y escribe las claves locales en `.dev-stack/supabase.env`.
+
+---
+
+## 15. Restaurantes y mesas
+
+**Cómo entra un restaurante**
+
+1. Completa el formulario gratuito en `/restaurants/join` (link en el home, el menú del celular y el pie de página).
+2. Queda **Por revisar** y no se ve en el sitio. Las admins reciben un email.
+3. En Panel → **Restaurantes** revisás los datos, sumás la foto y la descripción en el otro idioma y tocás **Publicar**. El restaurante recibe un aviso por email.
+
+Desde la misma pantalla se cambian días, horarios, personas por horario, tamaño máximo del grupo, anticipación mínima y fechas cerradas, y se puede **Pausar**. Por ahora los cambios los hace el equipo: el restaurante no tiene usuario propio.
+
+**Cómo se reserva una mesa**
+
+1. El viajero elige personas, día y hora, y deja sus datos. No paga nada en la web.
+2. El restaurante recibe un email con un link para confirmar o avisar que no tiene lugar (vence en 48 h). Abrir el link no confirma: hay que tocar el botón.
+3. El viajero recibe la respuesta por email y puede cancelar desde su propio link.
+4. Si el restaurante no contesta en 2 horas, las admins reciben una alerta. En Panel → **Mesas** se puede responder en su nombre.
+
+**Personas por horario** es el total que el restaurante acepta en un mismo horario por la web. Los pedidos sin responder también ocupan lugar.
+
+**Para que funcione en producción** hacen falta `SUPABASE_SERVICE_ROLE_KEY` y Resend en Vercel (secciones 9 y 10). Las tablas ya están creadas en Supabase. En el plan gratis, Supabase pausa los proyectos sin uso: si la web no muestra datos, revisá ahí primero. Stripe no hace falta para las mesas. Antes de salir en vivo, pausá los restaurantes `[EJEMPLO]` si los cargaste.

@@ -10,6 +10,9 @@ import { expect, test, type Page } from "@playwright/test";
 const PUBLIC_PAGES = [
   "/en",
   "/es",
+  "/en/restaurants",
+  "/es/restaurants/ejemplo-restaurante-1",
+  "/es/restaurants/join",
   "/en/experiences",
   "/es/experiences/ejemplo-island-hopping",
   "/en/experiences/ejemplo-bioluminescence",
@@ -20,7 +23,7 @@ const PUBLIC_PAGES = [
   "/en/no-existe",
 ];
 
-const ADMIN_PAGES = ["/admin", "/admin/reservas", "/admin/experiencias", "/admin/experiencias/nueva", "/admin/contenido", "/admin/liquidaciones", "/admin/proveedores", "/admin/categorias"];
+const ADMIN_PAGES = ["/admin", "/admin/restaurantes", "/admin/restaurantes/b0000000-0000-4000-8000-000000000001", "/admin/mesas", "/admin/reservas", "/admin/experiencias", "/admin/experiencias/nueva", "/admin/contenido", "/admin/liquidaciones", "/admin/proveedores", "/admin/categorias"];
 
 test.use({ viewport: { width: 390, height: 844 } });
 

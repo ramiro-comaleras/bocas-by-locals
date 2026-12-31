@@ -40,6 +40,7 @@ export function ConfirmSubmit({
   title,
   description,
   confirmText = "Sí, continuar",
+  cancelText = "Volver",
   variant = "danger",
   size = "md",
   className = "",
@@ -48,6 +49,7 @@ export function ConfirmSubmit({
   title: string;
   description: ReactNode;
   confirmText?: string;
+  cancelText?: string;
   variant?: ButtonVariant;
   size?: ButtonSize;
   className?: string;
@@ -72,7 +74,7 @@ export function ConfirmSubmit({
             <div className="mt-2 text-mar/80">{description}</div>
           </AlertDialog.Description>
           <div className="mt-6 flex flex-wrap justify-end gap-2">
-            <AlertDialog.Cancel className={buttonClasses("ghost", "md")}>Volver</AlertDialog.Cancel>
+            <AlertDialog.Cancel className={buttonClasses("ghost", "md")}>{cancelText}</AlertDialog.Cancel>
             <AlertDialog.Action
               className={buttonClasses(variant, "md")}
               onClick={() => {

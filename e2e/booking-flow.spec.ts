@@ -31,7 +31,7 @@ test("reserva, pago simulado, confirmación del proveedor y panel", async ({ pag
   // 1. Home → experiencias
   await page.goto("/en");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await page.getByRole("link", { name: "Explore experiences" }).first().click();
+  await page.getByRole("link", { name: "See all experiences" }).first().click();
   await expect(page).toHaveURL(/\/en\/experiences$/);
 
   // 2. Elegir la experiencia de ejemplo

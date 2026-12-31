@@ -14,13 +14,18 @@ export function isAuthorizedCron(request: Request): boolean {
   return expected.length === given.length && timingSafeEqual(expected, given);
 }
 
-export async function runCron(request: Request, job: () => Promise<JobResult>) {
+/** Corre los trabajos en orden. Si uno falla, los demás corren igual y la respuesta es 500. */
+export async function runCron(request: Request, ...jobs: (() => Promise<JobResult>)[]) {
   if (!isAuthorizedCron(request)) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  try {
-    const result = await job();
-    return NextResponse.json({ ok: true, ...result });
-  } catch (error) {
-    console.error("[cron]", error);
-    return NextResponse.json({ ok: false, error: error instanceof Error ? error.message : String(error) }, { status: 500 });
+  const results: JobResult[] = [];
+  const errors: string[] = [];
+  for (const job of jobs) {
+    try {
+      results.push(await job());
+    } catch (error) {
+      console.error("[cron]", error);
+      errors.push(error instanceof Error ? error.message : String(error));
+    }
   }
+  return NextResponse.json({ ok: errors.length === 0, results, ...(errors.length ? { errors } : {}) }, { status: errors.length ? 500 : 200 });
 }

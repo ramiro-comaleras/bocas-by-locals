@@ -18,7 +18,7 @@ export default function NotFound() {
           <Link href="/" className={buttonClasses("primary", "lg")}>
             {t("cta")}
           </Link>
-          <Link href="/experiences" className={buttonClasses("outline", "lg")}>
+          <Link href="/restaurants" className={buttonClasses("outline", "lg")}>
             {t("secondary")}
           </Link>
         </div>

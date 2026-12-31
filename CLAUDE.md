@@ -5,8 +5,8 @@
 Leé esto antes de tocar código. Para retomar trabajo: leé `PROGRESS.md` y `PLAN.md` y continuá desde donde quedó.
 
 ## Qué es
-Web donde viajeros reservan y pagan (Stripe) tours en Bocas del Toro; el proveedor confirma en menos de 2 horas. Fase 0: catálogo curado, pago, aviso al proveedor y panel de administración.
-Regla de oro: **ninguna reserva se confirma al viajero hasta que el proveedor dice que sí**.
+Web donde viajeros reservan mesa en restaurantes de Bocas del Toro (sin pago) y, en segundo lugar, tours (pago con Stripe). Los restaurantes se inscriben gratis y una admin los publica.
+Regla de oro: **ninguna reserva se confirma al viajero hasta que el restaurante o el proveedor dice que sí**.
 
 ## Stack (fijo)
 - Next.js 16 (App Router, Server Components, Server Actions), TypeScript estricto. Modelo de caché clásico (`cacheComponents` desactivado): páginas públicas con `export const revalidate`, panel y reserva dinámicos.
@@ -21,6 +21,7 @@ Regla de oro: **ninguna reserva se confirma al viajero hasta que el proveedor di
 src/app/[locale]/        sitio público bilingüe (home, experiences, book, checkout, legales)
 src/app/admin/           panel (solo español, protegido por ADMIN_EMAILS)
 src/app/p/[token]/       página de confirmación del proveedor (link firmado)
+src/app/r/[token]/       el restaurante confirma o rechaza una mesa (link firmado)
 src/app/auth/            callback del magic link
 src/app/api/             webhook de Stripe, disponibilidad, crons
 src/components/          ui/ (primitivas), site/, booking/, admin/
@@ -37,6 +38,7 @@ tests/unit, tests/integration, e2e/
 Lógica de dominio en `src/lib`:
 - `pricing.ts`, `availability.ts`, `booking-status.ts`, `provider-token.ts`, `time.ts`: **funciones puras**, con tests unitarios.
 - `bookings/service.ts`: transiciones de estado + historial (`booking_events`). Toda mutación de una reserva pasa por acá.
+- `restaurants/`: inscripción, horarios, cupo y mesas; toda mutación de una mesa pasa por `restaurants/service.ts` y se registra en `restaurant_events`.
 - `payments/`: Stripe y mock detrás de la misma interfaz.
 - `notifications/`: `notifyProvider()`, emails al viajero y a las admins.
 - `supabase/`: `public.ts` (anon, lecturas públicas), `server.ts` (sesión del panel), `admin.ts` (service role, `server-only`).

@@ -34,3 +34,12 @@ Decisiones tomadas donde la especificación no decía nada o había que elegir. 
 
 ## Contenido
 13. **Español con voseo** ("elegís", "pagás"), siguiendo el tono del documento original. Se cambia en `messages/es.json`.
+
+## Restaurantes primero (30-dic-2026)
+22. **Los restaurantes son lo primero del sitio** y su inscripción es gratis al principio (decisión de Rama). Las experiencias quedan como segunda sección, sin borrar nada, hasta que Rama decida si se ocultan.
+23. **La mesa se pide sin pago.** Rama no pidió cobrar, y así restaurantes y viajeros pueden empezar sin Stripe. Se mantiene la regla de oro: no hay confirmación hasta que el restaurante dice que sí.
+24. **Inscripción abierta con revisión**: cualquiera se inscribe, pero nada se publica sin que una admin lo apruebe. Evita datos falsos y mantiene la promesa de sitio curado.
+25. **Cupo por horario = personas**, no mesas: el restaurante carga un solo número. No calcula cuánto dura una comida; si hace falta, se agrega después.
+26. **Tablas propias** (`restaurants`, `table_reservations`, `restaurant_events`) en vez de un tipo más de experiencia: una mesa no tiene precio, pago ni liquidación, y mezclarlas complicaba `bookings`. Reemplaza la idea de la decisión 5.
+27. **Abrir el link del email no confirma la mesa**: hay que tocar un botón, porque algunos correos abren los links solos.
+28. **Sin promesas sobre comisiones**: el sitio dice que inscribirse es gratis y nada sobre el futuro.
